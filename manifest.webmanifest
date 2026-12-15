@@ -1,0 +1,18 @@
+{
+  "name": "근거로 읽는 사주",
+  "short_name": "근거 사주",
+  "description": "사주(자평명리)·자미두수·홍국기문·육효를 고전 근거와 함께 쉽게 풀어 주는 명리 공부 앱",
+  "lang": "ko",
+  "start_url": "./index.html#today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1c2333",
+  "theme_color": "#1c2333",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
