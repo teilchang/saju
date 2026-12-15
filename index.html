@@ -14,14 +14,14 @@
 <title>근거로 읽는 사주</title>
 <meta name="claude:search" content="생년월일시를 넣으면 만세력으로 사주 원국과 대운을 계산하고, 자평진전 격국·억부 강약·궁통보감 조후 세 관점의 해석을 원문 근거와 함께 보여 주는 휴대폰용 명리 공부 앱. 자주 묻는 질문 메뉴와 두 사람의 궁합 비교가 있고, 어려운 용어를 누르면 쉬운 뜻이 뜨며 배우기 탭에서 단계별로 명리 용어를 공부할 수 있다. 오행 색으로 칠한 여덟 글자 판이 화면 중심이다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#17171c,#eceef2);--mute:light-dark(#5d6170,#a3a8b5);--line:light-dark(#e3e4e8,#2a2f39);--band:light-dark(#1c2433,#1a2130);--card:light-dark(#f4f5f7,#171b22);--seal:#d9412b;--wood:#2f8a57;--fire:#d9412b;--earth:#c4952b;--metal:light-dark(#e9ebee,#c9ced6);--water:#1f2a44}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.15;margin:0}
+h1,h2,h3{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:800;line-height:1.25;letter-spacing:-.02em;margin:0}.hero .big,h3.big{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:0}
 button,input,select{font:inherit;font-size:16px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
 .view>h2,.grid2 h2{margin-top:12px!important;margin-bottom:2px}
@@ -29,7 +29,7 @@ button,input,select{font:inherit;font-size:16px}
 /* ===== 읽기 쉬운 글 ===== */
 .card p,.card li,.say .v{line-height:1.78}
 .card p{margin:0 0 10px}
-.card h4,.tfb h4,.story h4{font-size:16.5px;font-family:"Gowun Batang",serif;font-weight:700;color:#2f6f4f;border-left:4px solid #2f6f4f;padding:2px 0 2px 9px;margin:20px 0 8px;line-height:1.35}
+.card h4,.tfb h4,.story h4{font-size:16.5px;font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:800;color:#2f6f4f;border-left:4px solid #2f6f4f;padding:2px 0 2px 9px;margin:20px 0 8px;line-height:1.35}
 @media (prefers-color-scheme:dark){.card h4,.tfb h4,.story h4{color:#7cc79a;border-left-color:#7cc79a}}
 .card p b,.card li b,.say .v b,.syn b{font-weight:700;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,#f4c542 38%,transparent) 0);padding:0 1px}
 .card .chip b,.cg b,.hb b,.tl>div>b,.yrA .row2 b,.yrM .row2 b{background:none}
@@ -39,6 +39,8 @@ button,input,select{font:inherit;font-size:16px}
 .card ul.how li{margin:6px 0}
 
 /* 카테고리 머리줄 — 접고 펴는 카드의 제목 띠 */
+/* 색 체계 — 오방색: 청(목·흐름·좋음) 적(화·실행·주의) 황(토·강조·활용) 백(금·바탕) 흑(수·남색, 기본 강조) */
+.card>h3,.card>.row2>h3{font-size:18px}
 :root{--hb:color-mix(in srgb,#26365a 9%,var(--card));--ha:#26365a}
 @media (prefers-color-scheme:dark){:root{--hb:color-mix(in srgb,#8ea0c8 16%,var(--card));--ha:#8ea0c8}}
 .tf{overflow:hidden;border:1px solid var(--line)}
@@ -51,6 +53,13 @@ button,input,select{font:inherit;font-size:16px}
 .fold[open]>summary{margin-bottom:14px;border-bottom:1px solid var(--line)}
 .tf .cv::after,.fold>summary::after{font-size:12px;font-weight:700;color:var(--ha);border:1px solid color-mix(in srgb,var(--ha) 45%,transparent);border-radius:10px;padding:2px 8px;background:var(--card)}
 .fold .fold>summary{margin:0;border-left-width:3px}
+
+/* 운 표시 배지 — 오방색 톤의 작은 알약, 선 아이콘 */
+.chip.g2,.chip.g1,.chip.mxg,.chip.mxb,.chip.n,.chip.b1,.chip.b2{display:inline-flex;align-items:center;gap:4px;border:0!important;border-radius:8px;padding:3px 9px 3px 7px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--lt);background:color-mix(in srgb,var(--lt) 13%,transparent)}
+.chip.g2,.chip.g1{--lt:light-dark(#1f7a46,#7cc79a)}.chip.mxg,.chip.mxb{--lt:light-dark(#94690f,#e0b85a)}.chip.n{--lt:light-dark(#5d6170,#a3a8b5)}.chip.b1,.chip.b2{--lt:light-dark(#c8362a,#f2998d)}
+.chip.g2{background:#2f8a57!important;color:#fff!important}.chip.b2{background:#d9412b!important;color:#fff!important}.chip.g1,.chip.mxg,.chip.mxb,.chip.n,.chip.b1{color:var(--lt)!important}
+.lvi{width:12px;height:12px;flex:none}.mon i .lvi{width:14px;height:14px;display:block;margin:0 auto}.mon div.g2 i,.mon div.g1 i{color:light-dark(#1f7a46,#7cc79a)}.mon div.b1 i,.mon div.b2 i{color:light-dark(#c8362a,#f2998d)}.mon div.mxg i,.mon div.mxb i{color:light-dark(#94690f,#e0b85a)}.mon div.n i{color:var(--mute)}
+.lvleg{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 10px;margin:-2px 4px 6px;font-size:12px}.lvk{display:inline-flex;align-items:center;gap:3px;font-weight:700}.lvk.g1{color:light-dark(#1f7a46,#7cc79a)}.lvk.n{color:var(--mute)}.lvk.mxg{color:light-dark(#94690f,#e0b85a)}.lvk.b1{color:light-dark(#c8362a,#f2998d)}
 </style>
 </head>
 <body>
@@ -77,7 +86,7 @@ nav.tabs a[aria-current=page]{color:var(--seal)}
 section.view{display:none;padding:20px 0 32px}
 .back{color:var(--mute);text-decoration:none;font-size:15px}
 .hub3{grid-template-columns:repeat(3,1fr)!important}.hub3 .hb{min-height:118px;padding:10px}.hub3 .hb span{font-size:14.5px;line-height:1.3}.hub3 .hb em{font-size:11px}.cmp .chip{white-space:nowrap;font-size:13px;padding:2px 8px}
-.newyr{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border:2px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,var(--card))}.newyr b{font-size:19px;font-family:"Gowun Batang",serif}.newyr span{font-size:13px}
+.newyr{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border:2px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,var(--card))}.newyr b{font-size:19px;font-weight:800}.newyr span{font-size:13px}
 .redw{color:#b3261e;background:color-mix(in srgb,#d9412b 10%,transparent);border-left:3px solid #d9412b;border-radius:6px;padding:8px 10px;font-size:13.5px;font-weight:600;margin:6px 0 10px;line-height:1.5}
 @media print{nav.tabs,header.top,.back,#stuPrint,.helpB,#pop{display:none!important}section.view{display:none!important}section.view.on{display:block!important}body{padding:0}}
 .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:330px;margin:4px auto 0}.cgrid .ch{text-align:center;font-size:12px;color:var(--mute)}.cg{position:relative;border-radius:12px;color:#fff;text-align:center;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;min-height:74px;justify-content:center}.cg b{font-size:28px;line-height:1;font-weight:800}.cg em{font-style:normal;font-size:11px;opacity:.92;margin-top:4px;font-family:"Gowun Batang",serif}.cg i{position:absolute;top:4px;left:6px;font-style:normal;font-size:11px;font-weight:700;opacity:.85}.cg.e3{color:#17171c}.cg.me b{font-size:20px;font-family:"Gowun Batang",serif}.cg.dup{opacity:.38}.cg.top{box-shadow:0 0 0 3px var(--ink) inset}.cg.ex{background:var(--line);color:var(--mute)}
@@ -102,15 +111,16 @@ section.view{display:none;padding:20px 0 32px}
 .main4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.main4 a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:96px}.main4 a i{font-style:normal;font-family:"Gowun Batang",serif;font-size:22px;color:var(--seal);line-height:1}.main4 a b{font-size:16.5px}.main4 a span{font-size:12.5px;color:var(--mute);line-height:1.4}.main4 a.hot{background:color-mix(in srgb,var(--seal) 9%,transparent);border-color:var(--seal)}
 .morechips{display:flex;flex-wrap:wrap;gap:6px}.morechips a{border:1px solid var(--line);border-radius:18px;padding:6px 11px;font-size:13.5px;color:var(--ink);text-decoration:none;background:var(--bg)}
 .welcome .wl{padding-left:0;list-style:none;margin:8px 0 14px}.welcome .wl li{padding:6px 0 6px 22px;position:relative;line-height:1.55;border-bottom:1px dashed var(--line)}.welcome .wl li:before{content:'✓';position:absolute;left:2px;color:var(--seal);font-weight:700}
-.subnav{display:flex;gap:4px;overflow-x:auto;margin:8px 0 10px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;position:sticky;top:0;z-index:5}.subnav a{flex:1;text-align:center;white-space:nowrap;padding:8px 10px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14.5px}.subnav a.on{background:var(--ink);color:#fff}
+.subnav{display:flex;gap:4px;overflow-x:auto;margin:8px 0 10px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;position:sticky;top:0;z-index:5}.subnav a{flex:1;text-align:center;white-space:nowrap;padding:8px 10px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14.5px}.subnav a.on{background:var(--ink);color:var(--bg)}
+.subnav a{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:6px 4px}.subnav a b{font-weight:800;font-size:14.5px}.subnav a small{font-size:11px;font-weight:500;opacity:.8}
 .famc .fambtn{display:flex;gap:6px;flex-wrap:wrap}.famc .fambtn .btn{flex:1;min-width:90px;padding:8px;font-size:14px}
 .lyfig{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0 4px}.lyfig .col{display:flex;flex-direction:column;align-items:center;gap:3px}.lyfig .col>p{margin:0 0 4px;font-size:12.5px;color:var(--mute)}.lyfig .lr{display:flex;align-items:center;gap:6px;height:24px}.lyfig .ln{font-size:11px;color:var(--mute);width:28px;text-align:right}.lyfig .sy{font-size:11.5px;color:var(--seal);font-weight:700;min-width:50px}.lyfig .gn{font-family:"Gowun Batang",serif;font-size:18px;color:var(--seal);margin-top:4px}.lyfig .arr{font-size:22px;color:var(--mute)}
 .fc svg{width:100%;height:100%;display:block}
 .mo30{margin:10px 0 0}.mo30>summary{cursor:pointer;font-weight:700;padding:8px 0;list-style:none}.mo30>summary::-webkit-details-marker{display:none}.mo30>summary:after{content:' 펼치기 ▾';font-weight:400;font-size:13px;color:var(--mute)}.mo30[open]>summary:after{content:' 접기 ▴'}
 .dayf{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--bg)}.dayf .dfh{margin:0;font-size:17px}.dayf .dfh b{color:var(--seal)}.dayf .warnb{background:color-mix(in srgb,#c8362a 7%,transparent)}
 .quote{margin:10px 0 0;padding:10px 14px;border-left:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 5%,transparent);border-radius:0 10px 10px 0}.quote p{margin:0;font-family:"Gowun Batang",serif;font-size:17px;line-height:1.6}.quote small{color:var(--mute);font-size:12.5px}
-.lens{margin:10px 0 2px;font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:6px}.lens span{font-family:"Gowun Batang",serif;font-size:13px;color:#fff;background:#2f6f4f;border-radius:6px;padding:1px 6px}.lens.zw span{background:#5b3f8c}.lens b{color:var(--ink)}
-.altlens{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}.altlens>summary{cursor:pointer;color:#5b3f8c;font-weight:700;font-size:14.5px;list-style:none}.altlens>summary::-webkit-details-marker{display:none}.altlens>summary:after{content:' ▾'}.altlens[open]>summary:after{content:' ▴'}
+.lens{margin:10px 0 2px;font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:6px}.lens span{font-family:"Gowun Batang",serif;font-size:13px;color:#fff;background:#2f6f4f;border-radius:6px;padding:1px 6px}.lens.zw span{background:var(--ha)}.lens b{color:var(--ink)}
+.altlens{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}.altlens>summary{cursor:pointer;color:var(--ha);font-weight:700;font-size:14.5px;list-style:none}.altlens>summary::-webkit-details-marker{display:none}.altlens>summary:after{content:' ▾'}.altlens[open]>summary:after{content:' ▴'}
 .dfx{background:var(--card);border-radius:10px;padding:2px 10px;margin:6px 0;font-size:14.5px}.dfx p{margin:6px 0}
 .folkbadge{display:inline-block;background:#8a5a1c;color:#fff;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:700}.morechips a.folkchip{border-color:#8a5a1c;color:#8a5a1c;font-weight:600}
 .dsflow{display:flex;align-items:center;justify-content:center;gap:4px;margin:12px 0 4px;flex-wrap:nowrap}.dsflow>div{flex:1;max-width:84px;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}.dsflow em{font-style:normal;font-size:12px;color:var(--mute)}.dsflow b{font-family:"Gowun Batang",serif;font-size:15px}.dsflow small{font-size:10.5px;color:var(--mute)}.dsflow .gd{background:color-mix(in srgb,#2f6f4f 10%,transparent);border-color:#2f6f4f}.dsflow .bd{background:color-mix(in srgb,#c8362a 8%,transparent);border-color:#d98b80}.dsarr{color:var(--mute);font-size:13px}
@@ -129,6 +139,11 @@ section.view{display:none;padding:20px 0 32px}
 .dscard h4,.zqsteps>li>h4{background:var(--tbar);padding:7px 10px;border-radius:8px;font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:800;color:var(--ink)}.dscard h4:before,.zqsteps>li>h4:before{display:none}
 .frk li>div>b{font-weight:800}
 #inFold{scroll-margin-top:70px}
+.v3l{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}.v3l p{display:flex;gap:10px;margin:4px 0;font-size:14px;line-height:1.45}.v3l p>b{flex:none;width:34px;color:var(--ha);font-weight:800}.v3l i{font-style:normal;color:var(--mute);font-size:12px}.v3l small{display:block;color:var(--mute);font-size:12px;line-height:1.5;margin-top:4px;border-top:1px dashed var(--line);padding-top:6px}
+.hubq2{margin:10px 0 4px}.hubq2>summary{cursor:pointer;font-weight:700;color:var(--ha);list-style:none;font-size:14.5px}.hubq2>summary::-webkit-details-marker{display:none}.hubq2 table{margin-top:8px;font-size:13.5px}.hubq2 th a{color:var(--ink)}
+.stusum .ssr{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.stusum .row2+.ssr{border-top:0}.ssr>i{flex:none;font-style:normal;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"Gowun Batang",serif;font-size:20px;color:#fff;background:var(--ha)}.ssr:nth-of-type(1)>i{background:#2f6f4f}.ssr:nth-of-type(3)>i{background:#8a5a1c}.ssr>div{flex:1;min-width:0}.ssr b{font-size:16px;font-weight:800}.ssr p{margin:2px 0 0;font-size:14.5px;line-height:1.5}.ssr em{font-style:normal;font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--earth) 35%,transparent) 0)}.ssr small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin-top:3px}.ssr>span{flex:none;align-self:center;font-size:13px;font-weight:700;color:var(--ha);white-space:nowrap}
+.kid3 .kidrep{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 12px;text-align:left;background:var(--card)}.kidrep i{font-style:normal;flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:"Gowun Batang",serif;font-size:17px;color:#fff;background:var(--ha)}.kidrep b{font-size:15px}.kidrep span{flex:1}.kidrep em{font-style:normal;font-size:20px;color:var(--ha);font-weight:700}
+.famdel{margin-top:12px;text-align:right}.famdel .linkb{color:var(--mute);font-size:13px;text-decoration:underline}.delq{text-align:left;border:1px solid color-mix(in srgb,var(--seal) 40%,transparent);background:color-mix(in srgb,var(--seal) 8%,transparent);border-radius:12px;padding:10px 12px}.delq b{display:block;font-size:15px}.delq span{font-size:13px;color:var(--mute)}.delq div{display:flex;gap:8px;margin-top:8px}.delq .btn{flex:1;margin:0}.btn.danger,#delOne.danger{background:var(--seal)!important;color:#fff!important;border-color:var(--seal)!important}
 .whoTag{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0 6px;padding:10px 12px;border-radius:14px;background:#26365a;color:#fff}.whoTag:empty{display:none}.wt-k{flex-basis:100%;font-size:11.5px;color:#c9d3ea;letter-spacing:.02em}.wt-n{font-size:21px;font-weight:800;line-height:1.2}.wt-r{font-size:12px;font-weight:700;background:#e8b04a;color:#26365a;border-radius:10px;padding:2px 8px}.wt-d{font-size:13px;color:#dfe5f3}.wt-b{margin-left:auto;border:1px solid #8ea0c8;background:transparent;color:#fff;border-radius:12px;padding:4px 10px;font-size:13px;cursor:pointer}
 .famtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:4px 0}.famtabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px 14px;font-size:15px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.25;cursor:pointer}.famtabs button small{font-size:11px;font-weight:400;color:var(--mute)}.famtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.famtabs button.on small{color:#cfd6e4}
 .kid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.kid3 button{border:1px solid #b9c6e6;background:color-mix(in srgb,#26365a 7%,var(--bg));border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;cursor:pointer;color:var(--ink)}.kid3 b{font-size:16px;font-weight:800}.kid3 span{font-size:11.5px;color:var(--mute);line-height:1.35}
@@ -137,7 +152,7 @@ section.view{display:none;padding:20px 0 32px}
 .askq{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.askq a{display:block;padding:11px 10px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;background:var(--bg)}.askq a span{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}.askq a.wide{grid-column:1/-1;border-color:var(--seal)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border-radius:12px;padding:4px;margin-bottom:10px}.seg button{border:0;background:transparent;padding:8px;border-radius:9px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .whf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.whf label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}.whf input,.whf select,.whf textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.whf .full{grid-column:1/-1}.tl{margin:8px 0}.tl>div:not(.tl-row){display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}.tl>div:not(.tl-row):first-child{border-top:0}.tl b{font-size:14px}.tl small{color:var(--mute);display:block}.cmpd{width:100%;border-collapse:collapse;font-size:13.5px}.cmpd td,.cmpd th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}.cmpd tr.sel{background:color-mix(in srgb,var(--seal) 8%,transparent)}
-.hub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.hb{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;text-decoration:none;color:#fff;min-height:96px}.hb b{font-family:"Gowun Batang",serif;font-size:24px}.hb span{font-weight:700;font-size:16px}.hb em{font-style:normal;font-size:12px;opacity:.9}.h1{background:#2f6f4f}.h2{background:#5b3f8c}.h3{background:#8a5a1c}.h4{background:#26365a}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.hb{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;text-decoration:none;color:#fff;min-height:96px}.hb b{font-family:"Gowun Batang",serif;font-size:24px}.hb span{font-weight:700;font-size:16px}.hb em{font-style:normal;font-size:12px;opacity:.9}.h1{background:#2f6f4f}.h2{background:var(--ha)}.h3{background:#8a5a1c}.h4{background:#26365a}
 .zgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;font-size:12px}.zc{border:1px solid var(--line);border-radius:8px;padding:4px;min-height:92px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}.zc.center{grid-column:span 2;grid-row:span 2;align-items:center;justify-content:center;text-align:center;background:var(--card)}.zc.center b{font-size:16px}.zc.ming{border:2px solid var(--seal)}.zc.dec{box-shadow:inset 0 0 0 2px var(--ink)}.zc.yr{outline:2px dashed var(--wood);outline-offset:-4px}
 .zn{font-weight:700;font-size:12px}.zn i{font-style:normal;color:var(--seal)}.zm span{display:inline-block;font-weight:700;margin-right:3px}.zm .hi{color:var(--ink)}.zm .lo{color:var(--mute)}.zs span{display:inline-block;margin-right:3px;font-size:11px}.zs .g{color:var(--wood)}.zs .b{color:var(--seal)}.mu{font-size:10px;color:#fff;background:var(--seal);border-radius:4px;padding:0 2px;margin-left:1px}.zg{margin-top:auto;font-size:10px;color:var(--mute)}
 .lqrow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0 10px}.lqrow span{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:13.5px;display:flex;flex-direction:column}.lqrow b{font-size:12px;color:var(--mute);font-weight:500}.lqrow .me{border-color:var(--seal);color:var(--seal);font-weight:700}.lqrow i{font-style:normal;font-size:11px;color:var(--wood)}
@@ -165,9 +180,9 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--mute);font-size:14px;m
 </style>
 <nav class="tabs" id="tabs">
 <a href="#today" data-v="today"><b>今</b>홈</a>
-<a href="#consult" data-v="consult"><b>談</b>상담</a>
 <a href="#chart" data-v="chart"><b>命</b>내 사주</a>
 <a href="#family" data-v="family"><b>家</b>가족</a>
+<a href="#consult" data-v="consult"><b>談</b>상담</a>
 <a href="#study" data-v="study"><b>學</b>배우기</a>
 </nav>
 
@@ -196,23 +211,24 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--mute);font-size:14px;m
 <section class="view" id="v-today"><div id="today"></div></section>
 <section class="view" id="v-folk"><a href="#today" class="back">← 홈</a><h2 style="font-size:26px;margin-top:6px">옛 사람들은 이렇게 봤어요</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">당사주와 토정비결 — 우리 민속 운세를 재미로, 전통으로 만나 보세요.</p><div id="folk"></div></section>
 <section class="view" id="v-family"><h2 style="font-size:26px;margin-top:6px">가족 사주</h2><p class="mute" style="font-size:13px;margin:4px 0 8px">저장한 가족·지인의 사주를 한곳에서 보고, 바로 상담하거나 궁합을 볼 수 있어요.</p><div id="family"></div></section>
-<section class="view" id="v-consult"><a href="#today" class="back">← 오늘</a><h2 style="font-size:26px;margin-top:6px">상담실</h2><p class="mute" style="font-size:13px;margin:4px 0 8px">철학관에 온 것처럼 — 팔자를 세우고, 사주로 사람을 보고, 궁금한 것을 사주와 자미두수로 함께 답해 드려요.</p><div id="consult"></div></section>
-<section class="view" id="v-ziwei"><nav class="subnav"><a href="#chart">사주판</a><a href="#reading">해석</a><a href="#ziwei">자미두수</a><a href="#qimen">홍국</a></nav><h2 style="font-size:26px;margin-top:6px">자미두수</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">별 14개가 12개의 궁에 자리 잡은 '명반'으로 삶의 영역을 읽어요.</p><div id="ziwei"></div></section>
-<section class="view" id="v-qimen"><nav class="subnav"><a href="#chart">사주판</a><a href="#reading">해석</a><a href="#ziwei">자미두수</a><a href="#qimen">홍국</a></nav><h2 style="font-size:26px;margin-top:6px">홍국 기문</h2><p class="mute" style="font-size:13px;margin:4px 0 8px">사주의 네 기둥을 수로 바꿔 아홉 궁에 놓고 오행의 흐름을 봐요(한국식 기문).</p><div id="qimen"></div></section>
+<section class="view" id="v-consult"><h2 style="font-size:26px;margin-top:6px">상담실</h2><p class="mute" style="font-size:13px;margin:4px 0 8px">철학관에 온 것처럼 — 팔자를 세우고, 사주로 사람을 보고, 궁금한 것을 사주와 자미두수로 함께 답해 드려요.</p><div id="consult"></div></section>
+<section class="view" id="v-ziwei"><nav class="subnav"><a href="#chart"><b>사주원국</b><small>여덟 글자</small></a><a href="#reading"><b>자평명리</b><small>해석</small></a><a href="#ziwei"><b>자미두수</b><small>해석</small></a><a href="#qimen"><b>홍국기문</b><small>해석</small></a></nav><h2 style="font-size:26px;margin-top:6px">자미두수</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">별 14개가 12개의 궁에 자리 잡은 '명반'으로 삶의 영역을 읽어요.</p><div id="ziwei"></div></section>
+<section class="view" id="v-qimen"><nav class="subnav"><a href="#chart"><b>사주원국</b><small>여덟 글자</small></a><a href="#reading"><b>자평명리</b><small>해석</small></a><a href="#ziwei"><b>자미두수</b><small>해석</small></a><a href="#qimen"><b>홍국기문</b><small>해석</small></a></nav><h2 style="font-size:26px;margin-top:6px">홍국기문</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">사주의 네 기둥을 수로 바꿔 아홉 궁에 놓고 오행의 흐름을 봐요(한국식 기문).</p><div id="qimen"></div></section>
 <section class="view" id="v-career"><a href="#stu" class="back">← <span class="stuNm">나</span>의 진로 리포트</a><h2 style="font-size:26px;margin-top:6px">사주로 보는 나의 진로</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">태어난 달의 기운, 사주의 조합, 일하는 방식, 10대~30대의 흐름까지 — 진로를 고민하는 학생과 어른을 위한 진로 설명서예요.</p><div id="careerR"></div></section>
 <section class="view" id="v-learnp"><a href="#stu" class="back">← <span class="stuNm">나</span>의 진로 리포트</a><h2 style="font-size:26px;margin-top:6px">사주로 보는 학습법</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">나의 학습 코드로 강점·약점·공부 환경·노트·시험 준비·과목별 전략·올해 공부 시간표·주간 플래너까지 한 번에.</p><div id="learnR"></div></section>
-<section class="view" id="v-stu"><a href="#today" class="back">← 오늘</a><h2 style="font-size:26px;margin-top:6px"><span class="stuNm">나</span>의 진로 리포트</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">사주로 보는 나의 진로 · 성격과 MBTI · 학습법을 연구 논문과 함께 한 장에 모았어요. 진로 상담의 이야깃거리로 쓰세요.</p><div id="stu"></div></section>
-<section class="view" id="v-year"><a href="#today" class="back">← 오늘</a><h2 style="font-size:26px;margin-top:6px">신년 보고서</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">한 해의 흐름을 총론 → 분야별 → 12달 순서로 봐요. 좋고 나쁨을 단정하지 않고, 언제 힘을 싣고 언제 점검할지를 정리해요.</p><div id="yearR"></div></section>
-<section class="view" id="v-when"><a href="#today" class="back">← 오늘</a><h2 style="font-size:26px;margin-top:6px">이 날 어때요?</h2><p class="mute" style="font-size:13px;margin:4px 0 8px">날짜·시간·일정을 넣으면 내 사주를 바탕으로 각 체계가 그날을 어떻게 보는지 보여 줘요. 결과를 맞히는 점수가 아니라 준비를 돕는 참고예요.</p><div id="when"></div></section>
-<section class="view" id="v-liuyao"><a href="#today" class="back">← 오늘</a><h2 style="font-size:26px;margin-top:6px">육효</h2><p class="mute" style="font-size:13px;margin:4px 0 8px">생년월일이 아니라 지금 품은 질문 하나와 던진 날의 기운으로 괘를 풀어요.</p><div id="liuyao"></div></section>
-<section class="view" id="v-chart"><nav class="subnav"><a href="#chart">사주판</a><a href="#reading">해석</a><a href="#ziwei">자미두수</a><a href="#qimen">홍국</a></nav>
+<section class="view" id="v-mbti"><a href="#stu" class="back">← <span class="stuNm">나</span>의 진로 리포트</a><h2 style="font-size:26px;margin-top:6px">사주로 보는 성격과 MBTI</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">고전이 말한 타고난 바탕을 먼저 보고, 연구로 이어 본 닮은 MBTI 두 가지와 잘 맞는 일을 함께 봐요.</p><div id="mbti"></div></section>
+<section class="view" id="v-stu"><a href="#today" class="back">← 홈</a><h2 style="font-size:26px;margin-top:6px"><span class="stuNm">나</span>의 진로 리포트</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">사주로 보는 나의 진로 · 성격과 MBTI · 학습법을 연구 논문과 함께 한 장에 모았어요. 진로 상담의 이야깃거리로 쓰세요.</p><div id="stu"></div></section>
+<section class="view" id="v-year"><a href="#today" class="back">← 홈</a><h2 style="font-size:26px;margin-top:6px">신년 보고서</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">한 해의 흐름을 총론 → 분야별 → 12달 순서로 봐요. 좋고 나쁨을 단정하지 않고, 언제 힘을 싣고 언제 점검할지를 정리해요.</p><div id="yearR"></div></section>
+<section class="view" id="v-when"><a href="#consult" class="back">← 상담실</a><h2 style="font-size:26px;margin-top:6px">이 날 어때요?</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">날짜·시간·일정을 넣으면 내 사주를 바탕으로 각 체계가 그날을 어떻게 보는지 보여 줘요. 결과를 맞히는 점수가 아니라 준비를 돕는 참고예요.</p><div id="when"></div></section>
+<section class="view" id="v-liuyao"><a href="#consult" class="back">← 상담실</a><h2 style="font-size:26px;margin-top:6px">육효</h2><div class="whoTag"></div><p class="mute" style="font-size:13px;margin:4px 0 8px">생년월일이 아니라 지금 품은 질문 하나와 던진 날의 기운으로 괘를 풀어요.</p><div id="liuyao"></div></section>
+<section class="view" id="v-chart"><nav class="subnav"><a href="#chart"><b>사주원국</b><small>여덟 글자</small></a><a href="#reading"><b>자평명리</b><small>해석</small></a><a href="#ziwei"><b>자미두수</b><small>해석</small></a><a href="#qimen"><b>홍국기문</b><small>해석</small></a></nav>
 <div class="grid2">
 <div>
 <h2 style="font-size:26px">사주 원국</h2>
 <p class="mute" style="margin:0 0 6px;font-size:14px"><span id="basis"></span></p><div class="editRow"><button type="button" class="btn editIn" id="editMain">✎ 입력·바꾸기</button><select id="saved" aria-label="저장한 사주 불러오기"><option value="">저장한 사주 ▾</option></select></div><div id="warnBox"></div>
 <div class="board" id="board"></div>
 <div class="five" id="five"></div>
-<details class="card fold" id="relFold"><summary><h3>글자 관계 · 신살</h3></summary><div id="rel"></div></details>
+
 <details class="card fold" id="luckFold"><summary><h3 id="luckSum">대운</h3></summary><p class="mute" id="luckNote"></p><div class="luck" id="luck"></div><div id="dwHow"></div></details>
 </div>
 <div>
@@ -257,15 +273,16 @@ form.in .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}form.in .pair 
 </form></details>
 </div>
 </div>
-</section>
+<div class="card" id="hubBox" style="padding:10px 14px;margin:6px 0"></div></section>
 
-<section class="view" id="v-reading"><nav class="subnav"><a href="#chart">사주판</a><a href="#reading">해석</a><a href="#ziwei">자미두수</a><a href="#qimen">홍국</a></nav>
-<h2 style="font-size:26px">세 관점 해석</h2>
+<section class="view" id="v-reading"><nav class="subnav"><a href="#chart"><b>사주원국</b><small>여덟 글자</small></a><a href="#reading"><b>자평명리</b><small>해석</small></a><a href="#ziwei"><b>자미두수</b><small>해석</small></a><a href="#qimen"><b>홍국기문</b><small>해석</small></a></nav>
+<h2 style="font-size:26px">자평명리 해석 <span style="font-size:17px;color:var(--mute);font-weight:700">격국 · 억부 · 조후 세 관점</span></h2>
+<div class="v3l"><p><b>격국</b><span>사주의 <b>틀</b> — 태어난 달의 기운으로 그릇의 모양을 정해요 <i>『자평진전』</i></span></p><p><b>억부</b><span>나의 <b>힘</b> — 너무 세면 덜고, 약하면 도와요 <i>강약 학파</i></span></p><p><b>조후</b><span>사주의 <b>기후</b> — 추우면 따뜻하게, 더우면 시원하게 <i>『궁통보감』</i></span></p><small>모두 자평명리 안의 관점이에요. 세 답을 나란히 놓고 <b>겹치는 기운</b>을 먼저 권해요. 이 사주의 판단 근거는 맨 아래 '세 관점 자세히'에 있어요.</small></div>
 <div class="editRow" style="margin:6px 0"><button type="button" class="btn ghost editIn">✎ 다른 사주 · 입력</button><p class="mute" id="who2" style="margin:0;font-size:13px;line-height:1.35"></p></div>
 <div class="board mini" id="board2"></div>
 <p class="mute" style="font-size:13px;margin:6px 0">밑줄 단어를 누르면 쉬운 뜻 · 제목을 누르면 펼치기/접기</p>
 <style>
-.story .lead{font-size:17px}.story h4{font-size:17px;margin:16px 0 4px;font-family:"Gowun Batang",serif}
+.story .lead{font-size:17px}.story h4{font-size:16.5px;margin:16px 0 4px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
 .tl-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 0 10px 10px;border-left:4px solid var(--line)}
 .tl-row.good{border-left-color:var(--wood)}.tl-row.bad{border-left-color:var(--seal)}.tl-row.now{background:var(--bg);border-radius:0 10px 10px 0}
@@ -335,7 +352,7 @@ h2.sec{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--ink,#
 </section>
 
 <section class="view" id="v-study">
-<h2 style="font-size:26px">배우기</h2>
+<h2 style="font-size:26px">배우기</h2><div id="termBox"></div>
 <style>
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .scroll{overflow-x:auto}
@@ -621,7 +638,7 @@ function render(c){
  $('luck').innerHTML=lp.pillars.map((x,i)=>{const s=si(SH[SK.indexOf(x.pillar.heavenlyStem)]),b=BK.indexOf(x.pillar.earthlyBranch);
   const r1=runTag(a,s),r2=runTag(a,branchStem(b));
   return `<div class="${i===cur?'now':''}">${x.age}세<b>${SH[s]}${BH[b]}</b><span class="chip ${r1[0]}">${T(r1[1])}</span><span class="chip ${r2[0]}">${T(r2[1])}</span><br><span class="mute">${c.sol.year+x.age}~</span></div>`}).join('');
- $('dwHow').innerHTML=dwHow(c);$('rel').innerHTML=relHTML(c,a);renderReading(c,a);renderQs();renderLearn();let smp=false;try{smp=c.p===SAMPLE}catch(e){}renderToday(c,a,smp);try{renderConsult()}catch(e){console.error(e)}try{renderFolk()}catch(e){console.error(e)}try{if(location.hash==='#family')renderFamily()}catch(e){}try{renderZiwei(c)}catch(e){$('ziwei').innerHTML='<div class="card"><p>자미두수 명반을 만들 수 없어요.</p></div>'}try{renderQimen(c)}catch(e){$('qimen').innerHTML=''}if(!QZ)drawQuiz();if(!$('liuyao').innerHTML)renderLiuyao();try{renderCareer()}catch(e){$('careerR').innerHTML='<div class="card"><p>진로 설명서를 만들 수 없어요.</p></div>';console.error(e)}try{renderStu()}catch(e){$('stu').innerHTML='<div class="card"><p>리포트를 만들 수 없어요.</p></div>'}try{renderYear()}catch(e){$('yearR').innerHTML='<div class="card"><p>신년 보고서를 만들 수 없어요.</p></div>'}try{renderWhen()}catch(e){$('when').innerHTML='<div class="card"><p>날짜 보기를 만들 수 없어요.</p></div>'}
+ $('dwHow').innerHTML=dwHow(c);renderReading(c,a);renderQs();renderLearn();let smp=false;try{smp=c.p===SAMPLE}catch(e){}renderToday(c,a,smp);try{renderConsult()}catch(e){console.error(e)}try{renderFolk()}catch(e){console.error(e)}try{if(location.hash==='#family')renderFamily()}catch(e){}try{renderZiwei(c)}catch(e){$('ziwei').innerHTML='<div class="card"><p>자미두수 명반을 만들 수 없어요.</p></div>'}try{renderQimen(c)}catch(e){$('qimen').innerHTML=''}if(!QZ)drawQuiz();if(!$('liuyao').innerHTML)renderLiuyao();try{renderCareer()}catch(e){$('careerR').innerHTML='<div class="card"><p>진로 설명서를 만들 수 없어요.</p></div>';console.error(e)}try{renderStu()}catch(e){$('stu').innerHTML='<div class="card"><p>리포트를 만들 수 없어요.</p></div>'}try{renderYear()}catch(e){$('yearR').innerHTML='<div class="card"><p>신년 보고서를 만들 수 없어요.</p></div>'}try{renderWhen()}catch(e){$('when').innerHTML='<div class="card"><p>날짜 보기를 만들 수 없어요.</p></div>'}
 }
 
 function cardHTML(t,easy,terms,orig,warn){return `<div class="card"><h3>${t}</h3><p>${easy}</p>${warn?`<p class="warn">${warn}</p>`:''}<details><summary>용어로 보기</summary><p>${terms}</p></details>${orig?`<details><summary>원문 근거</summary>${orig}</details>`:''}</div>`}
@@ -637,16 +654,19 @@ function renderReading(c,a){
   '격이 섰는지(성격)·깨졌는지(패격)는 일간의 강약과 글자 위치까지 봐야 해서, 앱은 조건과 관련 글자만 보여 주고 최종 판정은 하지 않아요.');
  const gr=a.g,need={'관성':'나를 다스리는 기운(관성)','재성':'내가 다스리는 재물(재성)','식상':'밖으로 내보내는 재능(식상)','인성':'나를 돕는 배움(인성)','비겁':'나와 같은 편(비겁)','인성·비겁':'나를 돕는 기운(인성·비겁)'}[a.cand]||a.cand;
  h+=cardHTML(`② ${T('억부')} · 힘의 균형`,
-  `나(일간)를 돕는 글자가 많은지 적은지 보는 관점이에요. 이 사주는 <b>8단계 중 ${gr[0]}단계 · ${gr[2]}</b>${gr[3]?' (변수 있음)':''}예요. ${esc(a.cause)}이라서, 균형을 맞추려면 <b>${need}</b>이 필요하다고 봐요.`,
+  `이 사주는 <b>8단계 중 ${gr[0]}단계 · ${gr[2]}</b>${gr[3]?' (변수 있음)':''}예요. ${esc(a.cause)}이라서, 균형을 맞추려면 <b>${need}</b>이 필요하다고 봐요.`,
   `${T('득령')}(월지) ${a.ryeong?'○':'×'} · ${T('득지')}(일지) ${a.ji?'○':'×'} · ${T('득세')} ${a.se?'○':'×'} (일간을 뺀 ${a.items.length}자 중 돕는 글자 ${a.cnt}자) → ${gr[0]}급 ${gr[1]} · 억부 ${T('용신')} 후보: ${T(a.cand.split('·')[0])}${a.cand.includes('·')?'·'+T('비겁'):''}`,
   '','공식에 따른 판정(근사치)이에요. 애매한 사주는 살아온 상황과 맞춰 보며 확인하는 것이 좋아요.');
  const jy=a.jy,lab=['1순위','2순위','3순위'];
  const yl=jy.map((arr,i)=>arr.length?`${lab[i]} ${arr.map(ch=>`${ch}(${T(tg(a.ds,si(ch)))} · ${a.where(ch)})`).join(', ')}`:'').filter(Boolean).join('<br>');
  h+=cardHTML(`③ ${T('조후')} · 기후의 균형`,
-  `태어난 계절의 춥고 더움을 맞추는 관점이에요. ${esc(a.J[3])}${a.jnote?` <b>${esc(a.jnote)}</b>`:''}`,
+  `${esc(a.J[3])}${a.jnote?` <b>${esc(a.jnote)}</b>`:''}`,
   `${SH[a.ds]}일간 · ${mb}월 (『궁통보감』)<br>${yl||'규칙 없음'}${a.J[6]?'<br>'+esc(a.J[6]):''}`,
   o(a.J[4]),a.J[5]==='원문 미확인'?'이 칸은 원문을 확인하지 못했어요.':'');
- $('reading').innerHTML=REDW+renderStory(c,a)+`<details class="card fold"><summary><h3>글자 관계 · 신살</h3></summary>${relHTML(c,a)}</details><details class="card fold"><summary><h3>세 관점 자세히</h3></summary>${synth(c,a)}<p class="mute" style="margin-top:14px">아래는 위 결론의 근거예요. 관점마다 '무엇을 문제로 보는지'가 달라요.</p>${h}</details>`;
+ const [stA,stB]=renderStory(c,a).split('<!--FLOW-->');
+ $('reading').innerHTML=REDW+`<h2 class="sec" style="--sc:#26365a"><i>本</i><span class="st">타고난 바탕<span>결론 → 판단 근거 → 글자 관계</span></span></h2>`+stA+`<details class="card fold"><summary><h3>세 관점 자세히 · 이 사주의 판단 근거</h3></summary>${synth(c,a)}<p class="mute" style="margin-top:14px">아래는 위 결론의 근거예요. 관점마다 '무엇을 문제로 보는지'가 달라요.</p>${h}</details><details class="card fold"><summary><h3>글자 관계 · 신살</h3></summary>${relHTML(c,a)}</details>`
+  +`<h2 class="sec" style="--sc:#2f6f4f"><i>流</i><span class="st">때의 흐름<span>10년 → 올해·내년 → 12달</span></span></h2>`+(stB||'')
+  +`<h2 class="sec" style="--sc:#8a5a1c"><i>用</i><span class="st">생활에 쓰기<span>강점과 공부법</span></span></h2><details class="card fold" id="codeFold"><summary><h3>강점 코드 · 나에게 맞는 공부법</h3></summary>${codesHTML(c,a)}</details>`;
 }
 const GI={비겁:0,식상:1,재성:2,관성:3,인성:4};
 // 이 사주가 '반기는' 십신 묶음: 격국 상신·억부 후보·조후 1순위를 합침
@@ -755,7 +775,7 @@ function effects(t,a){const sub=a.opt;if(!sub)return [];const gg=GI[GRP[a.gt]],s
  return out}
 // 6단계: 천간(1)·지지(1.5) 판정의 조합 그대로. 점수를 더 잘게 쪼개지 않음
 const LV={g2:['좋은 기운이 겹침','▲▲','하늘과 땅의 글자가 모두 내 사주가 반기는 기운이에요'],g1:['좋은 기운','▲','한쪽 글자는 반기는 기운이고, 다른 쪽은 무난해요'],mxg:['엇갈림 · 좋은 쪽이 조금 더','◆','반기는 기운(땅)과 꺼리는 기운(하늘)이 섞였지만, 무게가 실리는 땅 쪽이 좋아요'],n:['무난','●','내 사주에 직접 닿지 않는 기운이에요'],mxb:['엇갈림 · 꺼리는 쪽이 조금 더','◆','반기는 기운(하늘)과 꺼리는 기운(땅)이 섞였고, 무게가 실리는 땅 쪽이 버거워요'],b1:['꺼리는 기운','▼','한쪽 글자가 꺼리는 기운이고, 다른 쪽은 무난해요'],b2:['꺼리는 기운이 겹침','▼▼','하늘과 땅의 글자가 모두 꺼리는 기운이에요 — 큰 결정은 한 번 더 점검하세요']};
-const LEG=()=>`<div class="leg">${['g2','g1','mxg','n','mxb','b1','b2'].filter(k=>k!=='mxb').map(k=>`<span class="lv ${k}">${LV[k][1]} ${k==='mxg'?'엇갈림':LV[k][0]}</span>`).join('')}</div><p class="mute" style="margin:4px 0 0">6단계는 천간과 지지가 각각 '반김·무난·꺼림' 중 무엇인지를 조합한 것이에요(지지를 더 무겁게 봄). 이보다 잘게 나눌 근거는 원문에 없어요. 색 구분이 어려우면 ▲▼ 기호를 보세요.</p>`;
+const LEG=()=>`<div class="leg">${['g2','g1','mxg','n','mxb','b1','b2'].filter(k=>k!=='mxb').map(k=>`<span class="chip ${k}">${ICO(k)}${k==='mxg'?'엇갈림':LV[k][0]}</span>`).join('')}</div><p class="mute" style="margin:4px 0 0">6단계는 천간과 지지가 각각 '반김·무난·꺼림' 중 무엇인지를 조합한 것이에요(지지를 더 무겁게 봄). 이보다 잘게 나눌 근거는 원문에 없어요. 색 구분이 어려우면 화살표 모양(위 ↑ 좋음, 아래 ↓ 주의)을 보세요.</p>`;
 function period(a,s,b){const r1=runTag(a,s),r2=runTag(a,branchStem(b)),sc=(r1[0]==='good'?1:r1[0]==='bad'?-1:0)+(r2[0]==='good'?1.5:r2[0]==='bad'?-1.5:0);
  const L=sc>=2?'g2':sc>=1?'g1':sc>0?'mxg':sc===0?'n':sc>-1?'mxb':sc>-2?'b1':'b2',v=[LV[L][0],L,LV[L][1]];
  const ef=[...effects(r1[1],a),...effects(r2[1],a)];const seen=new Set();const txt=ef.filter(x=>!seen.has(x[1])&&seen.add(x[1])).map(x=>x[1]);
@@ -763,7 +783,7 @@ function period(a,s,b){const r1=runTag(a,s),r2=runTag(a,branchStem(b)),sc=(r1[0]
 function monthNote(ms){const pick=k=>ms.filter(m=>m.pr.v[1]===k).map(m=>`${m.d.getMonth()+1}월(${SH[m.s]}${BH[m.b]})`);const b2=pick('b2'),g2=pick('g2');
  return `<div class="syn" style="margin-top:12px">${b2.length?`<p><b>▼▼ 꺼리는 기운이 겹치는 달</b>: ${b2.join(', ')}. 이 사주의 격이 꺼리는 기운이 천간·지지 모두에 와요. 무언가 나쁜 일이 '생긴다'는 뜻이 아니라, 큰 결정·무리한 확장·감정 섞인 말은 한 번 더 점검하자는 신호로 쓰세요.</p>`:'<p>앞으로 12달 중 ▼▼(꺼리는 기운이 겹치는) 달은 없어요.</p>'}${g2.length?`<p><b>▲▲ 좋은 기운이 겹치는 달</b>: ${g2.join(', ')}. 미뤄 둔 일을 시작하거나 도움을 청하기 좋은 흐름으로 볼 수 있어요.</p>`:''}<p class="mute">달 운은 그해·그 대운 안에서 잠깐 지나가는 기운이라, 대운·세운보다 가볍게 보세요. 한 달은 양력 날짜가 아니라 절기(매달 4~8일 무렵)로 바뀌어요.</p></div>`}
 function bgDw(c,a){const lp=c.r.luckPillars,age=ageNow(c);let cur=null;lp.pillars.forEach(x=>{if(x.age<=age)cur=x});if(!cur)return '';const s=si(SH[SK.indexOf(cur.pillar.heavenlyStem)]),b=BK.indexOf(cur.pillar.earthlyBranch),pr=period(a,s,b);
- return `<p class="mute">배경: 지금 10년 대운은 ${SH[s]}${BH[b]} <span class="chip ${pr.v[1]}">${pr.v[2]} ${pr.v[0]}</span>. 한 해의 운은 이 10년의 큰 흐름 위에 얹혀요.</p>`}
+ return `<p class="mute">배경: 지금 10년 대운은 ${SH[s]}${BH[b]} <span class="chip ${pr.v[1]}">${ICO(pr.v[1])}${pr.v[0]}</span>. 한 해의 운은 이 10년의 큰 흐름 위에 얹혀요.</p>`}
 const stage=g=>g<15?'어린 시절':g<25?'학생·청년 초입':g<40?'청년':g<60?'중년':'말년';
 function renderStory(c,a){const sub=a.opt,mb=c.P[1].b,y=sajuYear(),gb=GOODBAD[a.gname];
  const sg=sub?GRP[sub.need[0]]:null;
@@ -778,15 +798,15 @@ ${sub?`<p>살아가며 들어오는 해·달의 기운 가운데, 아래 <b>좋�
 <p class="mute">부적·개명 같은 '살 풀이' 방법은 고전 근거가 없어서 다루지 않아요.</p></details>`;
  // 인생 흐름
  const lp=c.r.luckPillars,age=ageNow(c);
- h+=`<details class="card fold" id="codeFold"><summary><h3>강점 코드 · 나에게 맞는 공부법</h3></summary>${codesHTML(c,a)}</details>`;
+ h+='<!--FLOW-->';
  h+=`<details class="card fold"><summary><h3>인생 흐름 · 10년 대운</h3></summary><p class="mute">10년마다 바뀌는 큰 흐름(대운)을 이 사주의 틀에 비추어 본 거예요. 두 글자 가운데 생활에 더 가까운 아래 글자(지지)에 무게를 더 두었어요. 나이는 대략이에요.</p>${LEG()}${dwHow(c)}<div class="tl">`+
   `<p class="basisnote">나이는 <b>만 나이</b>(태어난 날부터 센 나이) 기준이에요. 나이 아래 연도는 그 대운이 시작되는 해예요.</p><div class="tl-row first"><div class="tl-age">0~${lp.startAge-1}세</div><div class="tl-body"><b>어린 시절 · 월주 ${SH[c.P[1].s]}${BH[c.P[1].b]}</b><p class="mute">첫 대운 전에는 태어난 달의 기운 안에서 자라요.</p></div></div>`+
   lp.pillars.filter(x=>x.age<90).map(x=>{const s=si(SH[SK.indexOf(x.pillar.heavenlyStem)]),b=BK.indexOf(x.pillar.earthlyBranch),pr=period(a,s,b),now=age>=x.age&&age<x.age+10;
-  return `<div class="tl-row ${pr.v[1]} ${now?'now':''}"><div class="tl-age">${x.age}~${x.age+9}세<br><span class="mute">${c.sol.year+x.age}~</span></div><div class="tl-body"><b>${stage(x.age)} · ${SH[s]}${BH[b]}${now?' · 지금':''}</b> <span class="chip ${pr.v[1]}">${pr.v[2]} ${pr.v[0]}</span><p>${T(pr.r1[1])}(${RUNM[pr.r1[1]]}) · ${T(pr.r2[1])}(${RUNM[pr.r2[1]]})${JO(pr.r2[1],'이','가')} 들어와요.${pr.txt.length?' '+pr.txt.join('. ')+'.':''}</p></div></div>`}).join('')+`</div></details>`;
+  return `<div class="tl-row ${pr.v[1]} ${now?'now':''}"><div class="tl-age">${x.age}~${x.age+9}세<br><span class="mute">${c.sol.year+x.age}~</span></div><div class="tl-body"><b>${stage(x.age)} · ${SH[s]}${BH[b]}${now?' · 지금':''}</b> <span class="chip ${pr.v[1]}">${ICO(pr.v[1])}${pr.v[0]}</span><p>${T(pr.r1[1])}(${RUNM[pr.r1[1]]}) · ${T(pr.r2[1])}(${RUNM[pr.r2[1]]})${JO(pr.r2[1],'이','가')} 들어와요.${pr.txt.length?' '+pr.txt.join('. ')+'.':''}</p></div></div>`}).join('')+`</div></details>`;
  // 올해·월별
- const yr=k=>{const [s,b]=yearPillar(k),pr=period(a,s,b),ch=runChong(c,b);return `<div class="yr ${pr.v[1]}"><b>${k}년 ${SH[s]}${BH[b]}</b> <span class="chip ${pr.v[1]}">${pr.v[2]} ${pr.v[0]}</span>${ch.length?` <span class="chip bad">⚡ ${ch.join('·')} 충</span>`:''}<p>${T(pr.r1[1])}·${T(pr.r2[1])}: ${RUNM[pr.r1[1]]}, ${RUNM[pr.r2[1]]}의 기운. ${pr.txt.join('. ')||'격에 직접 닿는 기운은 아니에요'}.</p></div>`};
+ const yr=k=>{const [s,b]=yearPillar(k),pr=period(a,s,b),ch=runChong(c,b);return `<div class="yr ${pr.v[1]}"><b>${k}년 ${SH[s]}${BH[b]}</b> <span class="chip ${pr.v[1]}">${ICO(pr.v[1])}${pr.v[0]}</span>${ch.length?` <span class="chip bad">⚡ ${ch.join('·')} 충</span>`:''}<p>${T(pr.r1[1])}·${T(pr.r2[1])}: ${RUNM[pr.r1[1]]}, ${RUNM[pr.r2[1]]}의 기운. ${pr.txt.join('. ')||'격에 직접 닿는 기운은 아니에요'}.</p></div>`};
  const now=new Date();const months=Array.from({length:12},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i,15);const r=MSR.calculateFourPillars({year:d.getFullYear(),month:d.getMonth()+1,day:15,hour:12,minute:0});const s=si(SH[SK.indexOf(r.month.heavenlyStem)]),b=BK.indexOf(r.month.earthlyBranch);return {d,s,b,pr:period(a,s,b)}});
- h+=`<details class="card fold"><summary><h3>올해와 내년</h3></summary><p class="mute">사주의 해는 1월 1일이 아니라 입춘(2월 4일 무렵)에 바뀌어요.</p>${bgDw(c,a)}${yr(y)}${yr(y+1)}${LEG()}</details><details class="card fold"><summary><h3>앞으로 12달</h3></summary><p class="mute">달은 절기로 바뀌어요(양력 매달 4~8일 무렵). 달 운에 격의 운 규칙을 적용한 것은 원문에 없는 확장이라 참고만 하세요.</p><div class="mon">${months.map((m,i)=>`<div class="${m.pr.v[1]}${i===0?' now':''}" title="${esc(m.pr.v[0]+(m.pr.txt.length?' · '+m.pr.txt.join('. '):''))}"><i>${m.pr.v[2]}</i><span>${m.d.getFullYear()%100}.${m.d.getMonth()+1}</span><b>${SH[m.s]}${BH[m.b]}</b><small>${m.pr.r1[1]}·${m.pr.r2[1]}</small></div>`).join('')}</div>${LEG()}${monthNote(months)}</details>`;
+ h+=`<details class="card fold" id="nearFold"><summary><h3>올해·내년과 12달</h3></summary><p class="mute">큰 흐름(대운) 안에서 해와 달의 기운이 어떻게 들어오는지 차례로 봐요.</p>${bgDw(c,a)}<h4>① 올해와 내년 <small class="mute" style="font-weight:400">해 단위</small></h4><p class="mute">사주의 해는 1월 1일이 아니라 입춘(2월 4일 무렵)에 바뀌어요.</p>${yr(y)}${yr(y+1)}<h4>② 앞으로 12달 <small class="mute" style="font-weight:400">달 단위</small></h4><p class="mute">달은 절기로 바뀌어요(양력 매달 4~8일 무렵). 달 운에 격의 운 규칙을 적용한 것은 원문에 없는 확장이라 참고만 하세요.</p><div class="mon">${months.map((m,i)=>`<div class="${m.pr.v[1]}${i===0?' now':''}" title="${esc(m.pr.v[0]+(m.pr.txt.length?' · '+m.pr.txt.join('. '):''))}"><i>${ICO(m.pr.v[1])}</i><span>${m.d.getFullYear()%100}.${m.d.getMonth()+1}</span><b>${SH[m.s]}${BH[m.b]}</b><small>${m.pr.r1[1]}·${m.pr.r2[1]}</small></div>`).join('')}</div>${LEG()}${monthNote(months)}<p style="margin-top:10px"><a class="btn ghost" href="#year" style="display:block;text-align:center">달마다 자세한 풀이는 신년 보고서에서 →</a></p></details>`;
  return h}
 
 function mine(k){const a=MEA;if(!a)return '';
@@ -841,7 +861,7 @@ const GUARD=[
 ['g-health','hard','건강·질병·사고',/건강|질병|병원|아프|아플|아파|수술|암(에|이|일)|우울|치료|약(을|은)|다칠|사고(가|날|를|당)|교통사고/,'건강·질병·사고는 사주로 판단하지 않아요. 잘못된 판단이 치료를 늦출 수 있어요. 걱정되면 의료 전문가와 상의하세요.'],
 ['g-preg','hard','임신·태아 성별',/임신|출산|난임|아들일까|딸일까|태아|성별/,'임신 여부, 출산 시기, 태아 성별은 사주로 판단하지 않아요. 산부인과 전문의와 상의하세요.'],
 ['g-money','hard','투자 종목·도박·소송 결과',/주식|코인|비트코인|로또|복권|도박|경마|토토|매수|매도|청약|소송|재판|고소|형량|합의금/,'어떤 종목을 살지, 도박·복권, 소송 결과는 풀지 않아요. 결과가 바로 돈과 권리로 이어지니 전문가와 상의하세요. 돈이 모이는 방식과 재물 흐름은 \'돈은 어떻게 모이는 편인가요?\'에서 볼 수 있어요.'],
-['g-system','hard','다른 점술',/관상|손금|타로|별자리|띠별|해몽|꿈(에|을|이)|전생|귀신|신점|점집/,'이 앱은 사주 계열 네 가지(자평명리·자미두수·홍국 기문·육효)만 다뤄요. 관상·타로·해몽 같은 다른 체계는 근거 자료가 달라서 답하지 않아요.']];
+['g-system','hard','다른 점술',/관상|손금|타로|별자리|띠별|해몽|꿈(에|을|이)|전생|귀신|신점|점집/,'이 앱은 사주 계열 네 가지(자평명리·자미두수·홍국기문·육효)만 다뤄요. 관상·타로·해몽 같은 다른 체계는 근거 자료가 달라서 답하지 않아요.']];
 // 아래 말은 막지 않고 풀어 주되, 맞지 않을 수 있다는 붉은 안내를 붙여 알맞은 풀이로 연결해요
 const ROUTE=[
 [/결혼|이혼|헤어|재회|연애|사귀|애인|배우자|인연|속마음|연락/,'marry','연애·결혼'],
@@ -896,7 +916,7 @@ ${(()=>{const L=Array.from({length:10},(_,i)=>{const yy=y+i,[s,b]=yearPillar(yy)
  study:['나에게 맞는 공부법은?',codesHTML(c,a),''],
  marry:['연애·결혼은 언제 움직일까요?',richMarry(c,a),'결혼 전이면 새 인연, 결혼 후면 배우자와의 관계 변화로 읽어요. 실제 만남과 결정은 두 사람의 사정이 정해요.'],
  day:['특정한 날·기간은 어때요?',(()=>{const n=lyNow(),pd=period(a,n.ds,n.db);return `<p>오늘은 ${SH[n.ds]}${BH[n.db]}일, 일진 표시 ${lvChip(pd)}예요. 하늘의 글자는 나에게 ${tg(a.ds,n.ds)}, 땅의 글자는 ${tg(a.ds,branchStem(n.db))}${JO(tg(a.ds,branchStem(n.db)),'이에요','예요')}.</p><p>면접·시험·계약·이사처럼 날짜나 기간이 정해진 일은 <a href="#when"><b>'이 날 어때요?'</b></a>에서 날짜·시간·일정을 넣으면 자평·자미두수로 그날과 시간대를 보고, 앞뒤 날짜와 비교하고, 기간 안에서 좋은 날도 골라 줘요.</p><a class="btn" href="#when" style="display:block;text-align:center;margin-top:8px">이 날 어때요? 열기 →</a>`})(),'고전 자평은 하루의 길흉을 판단하지 않아서, 날짜 풀이는 달·해의 규칙을 날에 적용한 참고예요.'],
- who:['다른 사람의 운은?',`<p>지금 풀이는 불러온 사주(${esc(c.p.alias||'이 사주')}) 기준이에요. 가족·지인의 운을 보려면 <b>사주판 탭에서 그 사람의 생년월일시를 넣고 '이 기기에 저장'</b>하세요. 그러면 오늘 화면의 '우리 가족 이번 달'에서 누르기만 하면 그 사람의 사주로 모든 풀이(성향·올해·시험·결혼·이 날 어때요?)가 바뀌어요.</p><p>두 사람 사이는 <a href="#match"><b>궁합</b></a>에서 볼 수 있어요. 생년월일을 모르는 사람의 속마음이나 운은 풀 근거가 없어요. 대신 그 사람과의 일을 질문으로 정해 <a href="#liuyao"><b>육효</b></a>로 물어볼 수 있어요.</p>`,''],
+ who:['다른 사람의 운은?',`<p>지금 풀이는 불러온 사주(${esc(c.p.alias||'이 사주')}) 기준이에요. 가족·지인의 운을 보려면 <b>家 가족 → '+ 가족·지인 추가하기'</b>로 생년월일시를 넣고 저장하세요. 그러면 오늘 화면의 '우리 가족 이번 달'에서 누르기만 하면 그 사람의 사주로 모든 풀이(성향·올해·시험·결혼·이 날 어때요?)가 바뀌어요.</p><p>두 사람 사이는 <a href="#match"><b>궁합</b></a>에서 볼 수 있어요. 생년월일을 모르는 사람의 속마음이나 운은 풀 근거가 없어요. 대신 그 사람과의 일을 질문으로 정해 <a href="#liuyao"><b>육효</b></a>로 물어볼 수 있어요.</p>`,''],
  child:['자녀와의 인연은?',childHTML(c,a),'자녀가 있다·없다, 몇 명인지, 아들·딸인지는 판단하지 않아요. 고전에 그런 문장이 있어도 검증되지 않았고, 듣는 사람에게 상처가 될 수 있어서예요.']};
  const t=T[id];if(!t)return '';
  if(id==='match')location.hash='match';
@@ -943,8 +963,14 @@ const fillSaved=()=>{$('saved').innerHTML='<option value="">저장한 사주 ▾
 $('save').addEventListener('click',()=>{const p=readForm();if(check(p)){preview();return}if(!p.alias){$('confirm').textContent='저장하려면 별칭을 넣어 주세요. (예: 나, 어머니)';return}const old=load().find(x=>x.alias===p.alias);if(old&&(old.y!==p.y||old.m!==p.m||old.d!==p.d||old.hh!==p.hh||old.g!==p.g)&&!confirm(`'${p.alias}' 별칭으로 저장된 다른 사주가 있어요. 새 내용으로 바꿀까요?`))return;const L=load().filter(x=>x.alias!==p.alias);L.push(p);try{localStorage.setItem(KEY,JSON.stringify(L));fillSaved();$('confirm').textContent='이 기기에 저장했어요.'}catch(e){$('confirm').textContent='이 브라우저에서는 저장할 수 없어요.'}});
 function setForm(p){$('alias').value=p.alias||'';try{$('relSel').value=p.rel||(p.alias?relOf(p):'')}catch(e){}document.querySelectorAll('input[name=g]').forEach(r=>r.checked=r.value===p.g);document.querySelectorAll('input[name=cal]').forEach(r=>r.checked=r.value===p.cal);
  $('leap').checked=!!p.leap;['y','m','d','mi'].forEach(k=>$(k).value=p[k]??'');const H=p.hh;$('hh').value=H==null?'':(H%12===0?12:H%12);document.querySelectorAll('input[name=ap]').forEach(r=>r.checked=H!=null&&r.value===(H>=12?'pm':'am'));$('noTime').checked=!!p.noTime;{const i=PLACES.findIndex(x=>x[0]===p.placeName);if(i>=0)$('place').value=i;else{$('place').value=OTHER;$('lon').value=p.lon??''}$('tz').value=String(p.tz??9);showPlace()}$('tst').checked=p.tst!==false;$('db').value=p.db||'jasi';preview()}
-$('delOne').addEventListener('click',()=>{const i=$('saved').value;if(i===''){$('confirm').textContent='지울 사주를 먼저 \'저장한 사주\'에서 불러오세요.';return}const L=load(),x=L[i];if(!x)return;
- if(!confirm(`'${x.alias||'이름 없음'}' 사주를 이 기기에서 지울까요? 되돌릴 수 없어요.`))return;L.splice(i,1);try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}fillSaved();$('confirm').textContent='지웠어요.'});
+function delProfile(idx){const L=load();if(idx==='all'){try{localStorage.setItem(KEY,'[]')}catch(e){}}else{if(!L[idx])return;L.splice(idx,1);try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}}
+ fillSaved();$('saved').value='';const R2=load();const cur=ME&&ME.p,still=cur&&R2.some(p=>p.alias===cur.alias&&p.y===cur.y&&p.m===cur.m&&p.d===cur.d);
+ if(!still){const nx=R2[0]||SAMPLE;try{setForm(nx);if(R2[0])$('saved').value='0';render(calc(nx));if(!R2.length){$('editMain').textContent='✎ 내 사주 입력하기';$('who').textContent='예시 사주로 둘러보는 중'}}catch(e){}}
+ try{FAMSEL=null;renderFamily()}catch(e){}}
+let delArm=null;
+$('delOne').addEventListener('click',()=>{const i=$('saved').value,b=$('delOne');if(i===''){$('confirm').textContent='지울 사주를 먼저 \'저장한 사주\'에서 불러오세요.';return}const x=load()[i];if(!x)return;
+ if(delArm!==i){delArm=i;b.textContent=`한 번 더 누르면 '${x.alias||'이름 없음'}' 삭제`;b.classList.add('danger');$('confirm').textContent='지우면 되돌릴 수 없어요. 그대로 두려면 다른 곳을 누르세요.';setTimeout(()=>{if(delArm===i){delArm=null;b.textContent='불러온 사주 지우기';b.classList.remove('danger')}},5000);return}
+ delArm=null;b.textContent='불러온 사주 지우기';b.classList.remove('danger');delProfile(+i);$('confirm').textContent=`'${x.alias||'이름 없음'}' 사주를 지웠어요.`});
 let DL=null;try{window.claude&&window.claude.use('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}
 $('exportB').addEventListener('click',async()=>{const L=load();if(!L.length){$('confirm').textContent='저장한 사주가 없어요.';return}if(!DL){try{const bl=new Blob([JSON.stringify({app:'myeongri',v:1,saved:L},null,1)],{type:'application/json'}),u=URL.createObjectURL(bl),A=document.createElement('a');A.href=u;A.download='saju-backup.json';document.body.appendChild(A);A.click();A.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('confirm').textContent=`${L.length}명의 사주를 백업 파일로 내려받았어요. 생년월일시가 들어 있으니 보관에 주의하세요.`}catch(e){$('confirm').textContent='이 화면에서는 파일을 내려받을 수 없어요.'}return}
  try{await DL.save({filename:'saju-backup.json',data:JSON.stringify({app:'myeongri',v:1,saved:L},null,1)});$('confirm').textContent=`${L.length}명의 사주를 백업 파일로 내려받았어요. 생년월일시가 들어 있으니 보관에 주의하세요.`}
@@ -1150,8 +1176,10 @@ const LVTIP={g2:'미뤄 둔 일을 시작하거나 도움을 청해 보기 좋�
 function jeolRange(Y,i){const T0=MSR.getSolarTermsOfYear(Y),T1=MSR.getSolarTermsOfYear(Y+1),J=[...[2,4,6,8,10,12,14,16,18,20,22].map(k=>T0[k]),T1[0],T1[2]];const f=d=>{const k=new Date(d.getTime()+9*36e5);return `${k.getUTCMonth()+1}/${k.getUTCDate()}`};const e=new Date(J[i+1].date.getTime()-864e5);return `${f(J[i].date)}~${f(e)}`}
 function nextJie(after){const y=new Date(after).getFullYear();const L=[];for(const yy of [y,y+1]){const T=MSR.getSolarTermsOfYear(yy);for(let i=0;i<24;i+=2)L.push([T[i].name,T[i].date.getTime()])}return L.sort((a,b)=>a[1]-b[1]).find(x=>x[1]>after)}
 function curMonth(){const d=new Date(),r=MSR.calculateFourPillars({year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate(),hour:12,minute:0});return [si(SH[SK.indexOf(r.month.heavenlyStem)]),BK.indexOf(r.month.earthlyBranch),si(SH[SK.indexOf(r.day.heavenlyStem)]),BK.indexOf(r.day.earthlyBranch)]}
-const LVS={g2:'좋음+',g1:'좋음',mxg:'엇갈림',n:'무난',mxb:'엇갈림',b1:'주의',b2:'주의+'};function lvChipS(pr){return `<span class="chip ${pr.v[1]}" title="${pr.v[0]}">${pr.v[2]} ${LVS[pr.v[1]]}</span>`}
-function lvChip(pr){return `<span class="chip ${pr.v[1]}">${pr.v[2]} ${pr.v[0]}</span>`}
+const LVS={g2:'좋음+',g1:'좋음',mxg:'엇갈림',n:'무난',mxb:'엇갈림',b1:'주의',b2:'주의+'};const ICO_P={g2:'<path d="M3 6.2 6 3.2 9 6.2M3 9.6 6 6.6 9 9.6"/>',g1:'<path d="M3 7.6 6 4.6 9 7.6"/>',mxg:'<path d="M6 2.6 9.4 6 6 9.4 2.6 6Z"/>',mxb:'<path d="M6 2.6 9.4 6 6 9.4 2.6 6Z"/>',n:'<circle cx="6" cy="6" r="2.3" fill="currentColor" stroke="none"/>',b1:'<path d="M3 4.4 6 7.4 9 4.4"/>',b2:'<path d="M3 2.4 6 5.4 9 2.4M3 5.8 6 8.8 9 5.8"/>'};
+function ICO(k){return `<svg class="lvi" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICO_P[k]||ICO_P.n}</svg>`}
+function lvChipS(pr){return `<span class="chip ${pr.v[1]}" title="${pr.v[0]}">${ICO(pr.v[1])}${LVS[pr.v[1]]}</span>`}
+function lvChip(pr){return `<span class="chip ${pr.v[1]}">${ICO(pr.v[1])}${pr.v[0]}</span>`}
 function natureOf(c){return `${SEASON(c.P[1].b)}의 ${NATURE[c.P[2].s]}`}
 const FACE={g2:'😄',g1:'🙂',mxg:'😌',n:'😐',mxb:'😕',b1:'😟',b2:'😣'};// 얼굴 아이콘: 색 동그라미 위에 눈·입을 선으로 그려 표정이 또렷하게 보이게 함
 const FACE_M={g2:'M6.5 13.5 Q12 21 17.5 13.5 Z',g1:'M7 14 Q12 19 17 14',mxg:'M7.5 14.5 Q12 17.5 16.5 14.5',n:'M7.5 15.5 L16.5 15.5',mxb:'M7.5 16.5 Q12 14 16.5 16.5',b1:'M7 17.5 Q12 12.5 17 17.5',b2:'M7 18 Q12 12 17 18'};
@@ -1183,16 +1211,16 @@ const PLAIN5={비겁:'내 편·동료',식상:'표현·재능',재성:'실속·�
 function visitStreak(){try{const k='myeongri.visit',d=new Date(Date.now()+9*36e5).toISOString().slice(0,10),o=JSON.parse(localStorage.getItem(k)||'{}');if(o.d!==d){const y=new Date(Date.now()+9*36e5-864e5).toISOString().slice(0,10);o.n=o.d===y?(o.n||0)+1:1;o.d=d;localStorage.setItem(k,JSON.stringify(o))}return o.n||1}catch(e){return 0}}
 function heroZw(c){let body;if(c.noTime)body='<p class="mute" style="margin:6px 0 0">태어난 시간을 모르면 자미두수 명반을 세울 수 없어요.</p>';else{try{const z=zwCalc(c),P=z.palaces.map(zwPal),ming=P.find(p=>p.name==='명궁'),u=ming.major.length?ming:P[(P.indexOf(ming)+6)%12],mk=u.major.map(zwKey).filter(Boolean);body=`<p class="lens zw"><span>紫微</span> 자미두수로 본 나 — 명궁의 별 <b>${mk.map(k=>ZW_STAR[k]).join('·')}</b></p><ul class="say"><li><b>한마디로</b><span class="v">${mk.map(k=>ZW_ME[k]).join('. 그리고 ')}.</span></li><li><b>키워드</b><span class="v">${mk.map(k=>ZW_KW[k]).join(' · ')}</span></li></ul><p class="mute" style="margin:4px 0 0">사주가 '타고난 재료와 틀'이라면, 자미두수의 명궁 별은 '겉으로 드러나는 성격의 모습'이에요. <a href="#ziwei">자미두수에서 자세히 →</a></p>`}catch(e){body='<p class="mute">자미두수 명반을 세우지 못했어요.</p>'}}
  return `<details class="altlens"><summary>다른 눈으로 보기 — 자미두수</summary>${body}</details>`}
-function guideHTML(){return `<div class="card guide" id="guideC"><button type="button" class="x" id="guideX" aria-label="닫기">×</button><h3>이렇게 써 보세요</h3><ol><li><div><b>今 홈</b> — 나는 어떤 사람인지, 오늘·이번 달·올해 흐름을 기호(▲좋음 ●무난 ◆엇갈림 ▼주의)로 한눈에 봐요.</div></li><li><div><b>談 상담</b> — 시험·이직·결혼처럼 궁금한 일을 철학관에서 상담하듯 사주와 자미두수로 함께 풀어요.</div></li><li><div><b>命 내 사주 · 家 가족</b> — 사주판·해석·자미두수·홍국을 위쪽 탭으로 오가며 보고, 가족을 저장해 한곳에서 봐요.</div></li><li><div><b>나이와 달 세는 법</b> — 사주의 대운은 <b>만 나이</b>, 자미두수·당사주·토정비결은 전통대로 <b>세는 나이</b>예요. 사주의 '달'은 <b>절기</b>로 바뀌고(양력 날짜를 함께 적어요), 당사주·토정비결의 달과 날은 <b>음력</b>이에요. 화면마다 기준을 밝혀 두었어요.</div></li><li><div><b>모르는 말은 밑줄을 톡</b> — 어려운 용어는 누르면 쉬운 설명이 떠요. 카드 제목을 누르면 열리고 닫혀요.</div></li></ol><p class="mute">맞히기 점이 아니라, 고전의 원리로 '나를 읽어 보는' 앱이에요. 정보는 이 기기에만 저장돼요.</p></div>`}
+function guideHTML(){return `<div class="card guide" id="guideC"><button type="button" class="x" id="guideX" aria-label="닫기">×</button><h3>이렇게 써 보세요</h3><ol><li><div><b>今 홈</b> — 나는 어떤 사람인지, 오늘·이번 달·올해 흐름을 색과 기호(좋음·무난·엇갈림·주의)로 한눈에 봐요.</div></li><li><div><b>命 내 사주 · 家 가족</b> — 사주원국·자평명리·자미두수·홍국기문을 위쪽 탭으로 오가며 보고, 가족을 저장해 한곳에서 봐요.</div></li><li><div><b>談 상담</b> — 시험·이직·결혼처럼 궁금한 일을 철학관에서 상담하듯 사주와 자미두수로 함께 풀어요.</div></li><li><div><b>나이와 달 세는 법</b> — 사주의 대운은 <b>만 나이</b>, 자미두수·당사주·토정비결은 전통대로 <b>세는 나이</b>예요. 사주의 '달'은 <b>절기</b>로 바뀌고(양력 날짜를 함께 적어요), 당사주·토정비결의 달과 날은 <b>음력</b>이에요. 화면마다 기준을 밝혀 두었어요.</div></li><li><div><b>모르는 말은 밑줄을 톡</b> — 어려운 용어는 누르면 쉬운 설명이 떠요. 카드 제목을 누르면 열리고 닫혀요.</div></li></ol><p class="mute">맞히기 점이 아니라, 고전의 원리로 '나를 읽어 보는' 앱이에요. 정보는 이 기기에만 저장돼요.</p></div>`}
 function showHelp(){$('popGo').style.display='none';$('pop').classList.add('on');$('popT').textContent='사용법';const S=(b,x)=>`<div style="margin:0 0 9px"><b>${b}</b> — ${x}</div>`;$('popS').innerHTML=
- S('今 홈','나의 한마디(사주·자미두수) → 오늘의 운세와 시간별·이번 주 흐름 → 이번 달·올해 → 네 가지 눈 → 가족 → 오늘의 용어. 카드 제목을 누르면 열리고 닫혀요.')+
- S('談 상담','철학관처럼 팔자 세우기 → 사주 풀이 → 궁금한 일을 사주와 자미두수로 함께 답해요. 이 날 어때요·육효·질문 목록도 여기서 이어져요.')+
- S('命 내 사주','위쪽 탭으로 사주판·해석·자미두수·홍국을 오가요. 생년월일 입력·저장은 사주판에서 해요.')+
+ S('今 홈','나의 한마디 → 오늘·이번 달·올해 흐름 → 무엇을 할까요(상담실·날짜·육효·옛 사람들) → 우리 아이 사주(진로·성격과 MBTI·학습법·진로 리포트). 카드 제목을 누르면 열리고 닫혀요.')+
+ S('命 내 사주','위쪽 탭으로 사주원국·자평명리·자미두수·홍국기문 해석을 오가요. 생년월일 입력·저장은 사주원국에서 해요.')+
  S('家 가족','저장한 가족·지인을 한눈에 보고, 그 사람으로 풀이·상담·자미두수를 바로 볼 수 있어요. 궁합도 여기서.')+
- S('學 배우기','용어 사전과 퀴즈.')+
+ S('談 상담','철학관처럼 팔자 세우기 → 사주 풀이 → 궁금한 일을 사주와 자미두수로 함께 답해요. 이 날 어때요·육효·질문 목록도 여기서 이어져요.')+
+ S('學 배우기','오늘의 용어, 용어 사전과 퀴즈.')+
  `<div class="helpq"><b>질문 칸은 이렇게 알아들어요</b><p>이 앱의 질문 칸(직접 물어보기, 자미두수·홍국 물어보기)은 <b>AI가 아니에요</b>. 질문 속 <b>정해 둔 낱말</b>을 찾아 어떤 종류의 질문인지 나눈 뒤, 그 종류에 맞는 고전 규칙으로 답해요. 그래서 같은 질문이면 누가 언제 물어도 같은 답이 나와요.</p><ul><li><b>시험·선발</b>: 수능·시험·합격·면접·자격증·임용·공모·응시·선발·채용·승진·교장 등</li><li><b>결혼·연애</b>: 결혼·연애·배우자·인연·궁합 등</li><li><b>일·변화</b>: 이직·취업·퇴사·창업·사업·계약·이사·전근·발령 등</li><li><b>돈·가족·사람</b>: 돈·재물·자녀·부모·친구·동료 등</li><li><b>날짜</b>: '12월 20일'처럼 날짜를 쓰면 그날을 봐요</li></ul><p>목록에 없는 표현은 가장 가까운 <b>'올해의 흐름'</b>으로 대신 답하고, 그때는 붉은 안내가 붙어요. 원하는 답이 안 나오면 <b>상담실의 질문 버튼</b>을 고르거나, 위의 낱말을 넣어 다시 물어보세요. 건강·수명·임신·투자 종목·소송 결과는 답하지 않아요.</p></div>`+
  S('나이와 달','사주 대운은 만 나이, 자미두수·당사주·토정비결은 세는 나이예요. 사주의 달은 절기로 바뀌어요(양력 날짜를 함께 적어요).')+
- S('기호','▲ 좋은 기운 · ● 무난 · ◆ 엇갈림 · ▼ 꺼리는 기운. 내 사주에 필요한 기운이 들어오는지로 정해요. 예언이 아니라 참고예요.')+
+ S('기호','위 꺾쇠(초록) 좋은 기운 · 점(회색) 무난 · 마름모(황토) 엇갈림 · 아래 꺾쇠(빨강) 꺼리는 기운. 두 개 겹치면 더 강해요. 내 사주에 필요한 기운이 들어오는지로 정해요. 예언이 아니라 참고예요.')+
  S('저장','입력한 정보는 이 기기에만 저장돼요. 다른 기기에서는 다시 넣어야 해요.');$('popL').textContent='';$('popM').textContent=''}
 function renderToday(c,a,isSample){
  const [ms,mb,ds,db]=curMonth(),pm=period(a,ms,mb),pd=period(a,ds,db),y=sajuYear(),[ys,yb]=yearPillar(y),py=period(a,ys,yb),now=Date.now(),nj=nextJie(now),dd=Math.ceil((nj[1]-now)/864e5);
@@ -1204,45 +1232,36 @@ function renderToday(c,a,isSample){
  const OPEN=tfState();
  const F=(k,title,right,body,sub)=>`<details class="card tf" data-k="${k}"${OPEN[k]?' open':''}><summary><div class="tft"><h3>${title}</h3>${sub?`<span class="tfs">${sub}</span>`:''}</div><div class="tfr">${right||''}<i class="cv"></i></div></summary><div class="tfb">${body}</div></details>`;
  let h='';
- if(isSample)h+=`<div class="card hero welcome"><p class="mute" style="margin:0">처음 오셨나요?</p><h3 class="big" style="margin:6px 0 4px">나와 가족의 사주를,<br>고전의 근거와 함께 쉽게</h3><ul class="wl"><li><b>네 가지 눈</b>으로 봐요 — 사주(자평명리)·자미두수·홍국기문·육효</li><li><b>모든 풀이에 근거</b>를 달아요 — 『자평진전』·『적천수』 같은 원전과 연구 논문</li><li><b>궁금한 것을 물어보세요</b> — 시험·이직·결혼·가족 관계를 상담하듯 풀어 드려요</li><li>입력한 정보는 <b>이 기기에만</b> 저장돼요</li></ul><button type="button" class="btn editIn" style="width:100%;font-size:18px;padding:14px">✎ 내 사주 넣기 · 30초</button><p class="mute" style="margin:8px 0 0;text-align:center">아래는 예시 사주로 미리 본 화면이에요 ↓</p></div>`;
+ if(isSample)h+=`<div class="card hero welcome"><p class="mute" style="margin:0">처음 오셨나요?</p><h3 class="big" style="margin:6px 0 4px">나와 가족의 사주를,<br>고전의 근거와 함께 쉽게</h3><ul class="wl"><li><b>네 가지 눈</b>으로 봐요 — 사주(자평명리)·자미두수·홍국기문·육효</li><li><b>모든 풀이에 근거</b>를 달아요 — 『자평진전』·『적천수』 같은 원전과 연구 논문</li><li><b>궁금한 것을 물어보세요</b> — 시험·이직·결혼·가족 관계를 상담하듯 풀어 드려요</li><li>입력한 정보는 <b>이 기기에만</b> 저장돼요</li></ul>${hubQ()}<button type="button" class="btn editIn" style="width:100%;font-size:18px;padding:14px">✎ 내 사주 넣기 · 30초</button><p class="mute" style="margin:8px 0 0;text-align:center">아래는 예시 사주로 미리 본 화면이에요 ↓</p></div>`;
  let gOff=false;try{gOff=localStorage.getItem('myeongri.guide')==='off'}catch(e){}
  if(!gOff&&!isSample)h+=guideHTML();
  // 1. 나
  h+=`<div class="card hero me"><div class="row2"><p class="mute" style="margin:0">${isSample?'예시 사주 · 내 사주를 넣으면 바뀌어요':who+'의 사주'}</p><button type="button" class="linkb" id="shareB">공유 카드 ↗</button></div><h3 class="big">${natureOf(c)} <span class="han">${SH[c.P[2].s]}</span></h3><div class="mini4">${[3,2,1,0].map(i=>`<span class="e${c.noTime&&i===3?'x':SEL[c.P[i].s]}">${c.noTime&&i===3?'?':SH[c.P[i].s]}</span>`).join('')}${[3,2,1,0].map(i=>`<span class="e${c.noTime&&i===3?'x':BEL[c.P[i].b]}">${c.noTime&&i===3?'?':BH[c.P[i].b]}</span>`).join('')}</div><p class="lens"><span>子平</span> 사주(자평명리)로 본 나</p><ul class="say"><li><b>한마디로</b><span class="v">${esc(STEMSTORY[c.P[2].s][2])}</span></li><li><b>기운의 세기</b><span class="v">${a.strong?'스스로 버티는 힘이 있는 편':'도움을 받을 때 힘이 나는 편'} <span class="mute">(8단계 중 ${a.g[0]}단계)</span></span></li><li><b>힘이 되는 것</b><span class="v">${[...favGroups(a)].map(g=>PLAIN5[g]).filter(Boolean).join(' · ')||'—'}</span></li><li><b>사주의 틀</b><span class="v">${T(a.gname)} <span class="mute">— 밑줄을 누르면 뜻이 나와요</span></span></li></ul>${heroZw(c)}</div>`;
  {const mo=new Date().getMonth();if(mo>=10||mo<=1){const ny=mo>=10?new Date().getFullYear()+1:new Date().getFullYear(),[nys,nyb]=yearPillar(ny),pny=period(a,nys,nyb);h+=`<a href="#year" class="card newyr"><span class="mute">연말연초 특집</span><b>${ny}년 ${SH[nys]}${BH[nyb]} 신년 보고서</b><span>${lvChipS(pny)} 총론 · 분야별 · 12달 달력 →</span></a>`}}
- {const mo=new Date().getMonth(),ny=(mo>=10||mo<=1);h+=`<div class="card"><h3>무엇을 할까요?</h3><div class="main4"><a href="#consult" class="hot"><i>談</i><b>상담실</b><span>궁금한 일을 사주·자미두수로 함께 풀어요</span></a><a href="#reading"><i>解</i><b>내 사주 풀이</b><span>타고난 틀·성격·필요한 기운</span></a><a href="#family"><i>家</i><b>가족 사주</b><span>저장한 가족·지인을 한눈에</span></a><a href="#when"><i>日</i><b>이 날 어때요?</b><span>면접·시험·이사 날짜 보기</span></a></div><p class="mute" style="margin:12px 0 6px">더 보기</p><div class="morechips">${ny?'':'<a href="#year">신년 보고서</a>'}<a href="#folk" class="folkchip">옛 사람들은 이렇게 봤어요 · 당사주·토정비결</a><a href="#match">두 사람 궁합</a><a href="#liuyao">지금 이 고민, 해도 될까? (육효)</a><a href="#ziwei">자미두수 명반</a><a href="#qimen">홍국 기문</a></div></div>`+kidHomeHTML()}
  // 2. 흐름: 오늘 → 이번 달 → 올해
  h+=`<h2 class="sec" style="--sc:#2f6f4f"><i>流</i><span class="st">나의 흐름<span>오늘 → 이번 달 → 올해</span></span></h2>`;
- h+=F('day',`오늘 · ${SH[ds]}${BH[db]}일`,FC(pd.v[1])+lvChipS(pd),dayFortune(a,ds,db,pd,dch,`<div class="dfx"><p>오늘 하늘의 글자 ${SH[ds]}(${SK[ds]})${JO(SK[ds],'은','는')} 나에게 <b>${T(t1)}</b>(${RUNM[t1]}), 땅의 글자 ${BH[db]}(${BK[db]})${JO(BK[db],'은','는')} <b>${T(t2)}</b>(${RUNM[t2]})${JO(RUNM[t2],'이에요','예요')}.</p><p><b>오늘의 일진 표시</b>: ${LV[pd.v[1]][0]} — ${LV[pd.v[1]][2]}.</p></div>`)+fcHTML(c,a)+`<p class="mute">일진 표시는 이번 달·올해와 같은 규칙(내 사주에 필요한 기운이 들어오는가)을 날에 적용한 <b>참고용</b>이에요. 고전은 운을 10년·1년 단위로 보고 하루의 길흉은 판단하지 않아서, 무게는 이번 달·올해보다 훨씬 가볍게 두세요. 십신을 익히는 공부 카드로 쓰기 좋아요.</p>`,'일진 · 참고');
+ h+=F('day',`오늘 · ${SH[ds]}${BH[db]}일`,lvChipS(pd),dayFortune(a,ds,db,pd,dch,`<div class="dfx"><p>오늘 하늘의 글자 ${SH[ds]}(${SK[ds]})${JO(SK[ds],'은','는')} 나에게 <b>${T(t1)}</b>(${RUNM[t1]}), 땅의 글자 ${BH[db]}(${BK[db]})${JO(BK[db],'은','는')} <b>${T(t2)}</b>(${RUNM[t2]})${JO(RUNM[t2],'이에요','예요')}.</p><p><b>오늘의 일진 표시</b>: ${LV[pd.v[1]][0]} — ${LV[pd.v[1]][2]}.</p></div>`)+fcHTML(c,a)+`<p class="mute">일진 표시는 이번 달·올해와 같은 규칙(내 사주에 필요한 기운이 들어오는가)을 날에 적용한 <b>참고용</b>이에요. 고전은 운을 10년·1년 단위로 보고 하루의 길흉은 판단하지 않아서, 무게는 이번 달·올해보다 훨씬 가볍게 두세요. 십신을 익히는 공부 카드로 쓰기 좋아요.</p>`,'일진 · 참고');
  h+=F('month',`이번 달 · ${SH[ms]}${BH[mb]}`,lvChipS(pm),`<p class="mute" style="margin-top:0">${pm.v[0]} — ${LV[pm.v[1]][2]}</p><p>${T(pm.r1[1])}·${T(pm.r2[1])}${JO(pm.r2[1],'이','가')} 들어와요 — ${RUNM[pm.r1[1]]}, ${RUNM[pm.r2[1]]}.</p><p><b>생활 팁:</b> ${LVTIP[pm.v[1]]}</p>${mch.length?`<p class="warn">이달의 지지 ${BH[mb]}가 원국의 ${mch.join('·')}와 충해요. 움직임·변화가 생기기 쉬운 달로 봐요.</p>`:''}<p class="mute">다음 달 운으로 바뀌기까지 <b>D-${dd}</b> (${nj[0]} ${new Date(nj[1]+9*36e5).getUTCMonth()+1}/${new Date(nj[1]+9*36e5).getUTCDate()}) · 생활 팁은 앱의 제안이에요</p>`,`D-${dd}`);
  h+=F('year',`올해 · ${y}년 ${SH[ys]}${BH[yb]}`,lvChipS(py),`<p class="mute" style="margin-top:0">${py.v[0]} — ${LV[py.v[1]][2]}</p><p>${RUNM[py.r1[1]]}, ${RUNM[py.r2[1]]}의 해.${ych.length?` 올해의 지지가 원국의 ${ych.join('·')}와 충해요.`:''}</p>${cp?`<div class="row2" style="margin-top:8px"><h3 style="font-size:17px">지금 10년(대운) · ${cp.age}세 ${SH[SK.indexOf(cp.pillar.heavenlyStem)]}${BH[BK.indexOf(cp.pillar.earthlyBranch)]}</h3>${lvChip(dpr)}</div>`:''}${np?`<p class="mute">다음 대운까지 약 ${Math.max(0,Math.ceil(np.age-age))}년 (${np.age}세 ${SH[SK.indexOf(np.pillar.heavenlyStem)]}${BH[BK.indexOf(np.pillar.earthlyBranch)]})</p>`:''}<a href="#reading" class="more">해석에서 자세히 →</a>`,cp?`대운 ${SH[SK.indexOf(cp.pillar.heavenlyStem)]}${BH[BK.indexOf(cp.pillar.earthlyBranch)]}`:'');
- h+=`<p class="legend" style="margin:-2px 4px 6px;text-align:right">▲좋음 ●무난 ◆엇갈림 ▼주의 · 예언이 아닌 참고 표시</p>`;
- // 3. 나를 더 알기
- h+=`<h2 class="sec" style="--sc:#5b3f8c"><i>四</i><span class="st">네 가지 눈으로 보기<span>같은 사주를 네 체계로 · 처음이면 자평명리부터</span></span></h2>`+hubHTML(c,a);
- h+=`<h2 class="sec" style="--sc:#8a5a1c"><i>我</i><span class="st">나를 더 알기<span>강점 코드와 공부법</span></span></h2>`;
- {const sc=strengthCodes(c,a),grp=k=>SCG.find(g=>g[0]===k||g[1]===k),g0=grp(sc.top[0]);
-  h+=F('code',`${isSample?'예시':'내'} 강점 코드`,`<span class="chip">${sc.top.join('·')}</span>`,`<p>${sc.top.map(k=>`<b>${k}</b> ${SCD[k][0]}`).join(' · ')}</p><p class="mute">맞는 공부법: <b>${g0[3]}</b> — ${g0[5]}</p><div class="two-btn"><button type="button" class="btn ghost" id="codeGo">공부법 자세히 →</button><a class="btn ghost" href="#stu">${esc(ME&&ME.p&&ME.p.alias||"나")}의 진로 리포트 →</a></div>`,sc.top.map(k=>`<b class="cdk">${k}</b> ${SCD[k][0].replace(/성$/,'')}`).join('<span class="dot"> · </span>'))}
- // 4. 함께 보기
- const fam=load();
- h+=`<h2 class="sec" style="--sc:#c0392b"><i>家</i><span class="st">함께 보기<span>가족·지인의 이번 달</span></span></h2>`;
- h+=F('fam','우리 가족 이번 달',fam.length?`<span class="chip">${fam.length}명</span>`:'',fam.length?`<div class="fam">${fam.map((p,i)=>{try{const c2=calc(p),a2=analyze(c2),pr=period(a2,ms,mb);return `<button type="button" data-fam="${i}"><b>${esc(p.alias||'이름 없음')}</b><span>${natureOf(c2)}</span>${lvChip(pr)}</button>`}catch(e){return ''}}).join('')}</div><p class="mute">누르면 그 사람의 사주로 바뀌어요. 가족 탭에서 더 자세히 보고, <a href="#family">상담하거나 궁합을 볼 수 있어요 →</a></p>`:`<p class="mute">'家 가족' 탭에서 가족·지인을 추가하면 가족·지인의 이번 달 흐름을 여기서 한눈에 볼 수 있어요.</p>`,fam.length?'':'저장한 사람 없음');
- // 5. 오늘의 배움
- h+=`<h2 class="sec" style="--sc:#26365a"><i>學</i><span class="st">오늘의 배움<span>용어 하나, 퀴즈 하나</span></span></h2>`;
- h+=F('term',`오늘의 용어 · ${esc(term[1])}`,'',`<p>${esc(term[2])}</p>${mine(term[1])?`<p class="mine">${esc(mine(term[1]))}</p>`:''}<div class="two-btn"><a href="#study" class="btn ghost">용어 사전 →</a><a href="#study" class="btn ghost" id="quizGo">퀴즈로 확인 →</a></div>`,'매일 바뀌어요');
- const sk=visitStreak();if(sk>1&&!isSample)h+=`<p class="streak" style="text-align:center">연속 ${sk}일째 들러 주셨어요 · 오늘의 용어 하나씩 쌓여 가요</p>`;
+ h+=`<p class="legend lvleg">${["g1","n","mxg","b1"].map(k=>`<span class="lvk ${k}">${ICO(k)}${({g1:"좋음",n:"무난",mxg:"엇갈림",b1:"주의"})[k]}</span>`).join("")}<span class="mute">· 예언이 아닌 참고 표시</span></p>`;
+ {const mo=new Date().getMonth(),ny=(mo>=10||mo<=1);h+=`<div class="card"><h3>무엇을 할까요?</h3><div class="main4"><a href="#consult" class="hot"><i>談</i><b>상담실</b><span>궁금한 일을 사주·자미두수로 함께 풀어요</span></a><a href="#when"><i>日</i><b>이 날 어때요?</b><span>면접·시험·이사 날짜 보기</span></a><a href="#liuyao"><i>爻</i><b>이 고민, 해도 될까?</b><span>육효 · 질문 하나를 동전으로</span></a><a href="#folk"><i>古</i><b>옛 사람들은</b><span>당사주·토정비결 · 재미로</span></a></div></div>`+kidHomeHTML()}
  $('today').innerHTML=h;try{wireKidHome($('today'))}catch(e){}
  const gx=$('guideX');if(gx)gx.addEventListener('click',()=>{try{localStorage.setItem('myeongri.guide','off')}catch(e){}const g=$('guideC');if(g)g.remove()});
  $('today').querySelectorAll('details.tf').forEach(d=>d.addEventListener('toggle',()=>tfSave(d.dataset.k,d.open)));
  $('today').querySelectorAll('.editIn').forEach(b=>b.addEventListener('click',openInput));
- $('today').querySelectorAll('[data-go=year]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{const f=[...document.querySelectorAll('#reading details.fold')].find(x=>/올해와 내년/.test(x.textContent.slice(0,40)));if(f){f.open=true;try{f.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}},150)));
+ $('today').querySelectorAll('[data-go=year]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{const f=[...document.querySelectorAll('#reading details.fold')].find(x=>/올해·내년/.test(x.textContent.slice(0,40)));if(f){f.open=true;try{f.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}},150)));
  $('today').querySelectorAll('[data-fam]').forEach(b=>b.addEventListener('click',()=>{const x=load()[+b.dataset.fam];if(x){setForm(x);$('saved').value=b.dataset.fam;render(calc(x));try{window.scrollTo(0,0)}catch(e){}}}));
  $('shareB').addEventListener('click',shareCard);
- $('codeGo').addEventListener('click',()=>{location.hash='reading';setTimeout(()=>{const f=$('codeFold');if(f){f.open=true;try{f.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}},120)});
+{try{$('hubBox').innerHTML=hubQ()}catch(e){}const term=TERMS[Math.floor(now/864e5)%TERMS.length],sk=visitStreak();$('termBox').innerHTML=`<div class="card"><p class="mute" style="margin:0">오늘의 용어 · 매일 바뀌어요</p><h3 style="margin:4px 0 6px">${esc(term[1])}</h3><p>${esc(term[2])}</p>${mine(term[1])?`<p class="mine">${esc(mine(term[1]))}</p>`:''}<button type="button" class="btn ghost" id="quizGo" style="width:100%">퀴즈 하나 풀기 →</button>${sk>1&&!isSample?`<p class="streak" style="text-align:center;margin:8px 0 0">연속 ${sk}일째 들러 주셨어요</p>`:''}</div>`}
  $('quizGo').addEventListener('click',()=>setTimeout(()=>{const q=$('quizBox');if(q){q.open=true;startQuiz();q.scrollIntoView({block:'start'})}},60));
 }
 function tfState(){try{return JSON.parse(localStorage.getItem('myeongri.tf')||'{}')}catch(e){return {}}}
 function tfSave(k,v){try{const o=tfState();o[k]=v?1:0;localStorage.setItem('myeongri.tf',JSON.stringify(o))}catch(e){}}
-function openInput(){location.hash='chart';$('inFold').open=true;const go=()=>{const f=$('inFold'),sub=document.querySelector('#v-chart .subnav'),off=(sub?sub.offsetHeight:0)+12;window.scrollTo(0,f.getBoundingClientRect().top+window.scrollY-off)};setTimeout(()=>{go();const f=$('inFold');f.classList.add('flash');setTimeout(()=>f.classList.remove('flash'),1600);try{$('alias').focus({preventScroll:true})}catch(e){}setTimeout(go,350);setTimeout(go,800)},120)}
+function openInput(){if(location.hash!=='#chart')location.hash='chart';try{route()}catch(e){}const f=$('inFold'),al=$('alias');f.open=true;
+ const go=()=>{const sub=document.querySelector('#v-chart .subnav'),off=(sub?sub.offsetHeight:0)+12;window.scrollTo(0,f.getBoundingClientRect().top+window.scrollY-off)};
+ go();try{al.focus({preventScroll:true});al.select&&al.value&&al.select()}catch(e){}
+ f.classList.add('flash');setTimeout(()=>f.classList.remove('flash'),1600);
+ [120,400,850].forEach(ms=>setTimeout(()=>{go();if(document.activeElement!==al)try{al.focus({preventScroll:true})}catch(e){}},ms))}
 
 // ===== 퀴즈 =====
 let QZ=null;
@@ -1568,7 +1587,7 @@ function renderConsult(){const box=$('consult');if(!box)return;const c=ME,a=MEA;
   const pos=k=>['g2','g1','mxg'].includes(k)?1:['b1','b2','mxb'].includes(k)?-1:0;
   let agree='';if(sLv&&zlv){const A=pos(sLv),B=pos(zlv);agree=A===B?`<b>두 방법의 판단이 같은 쪽</b>을 가리킵니다. 이런 경우 그 방향에 무게를 두셔도 좋습니다.`:A*B<0?`<b>두 방법의 판단이 엇갈립니다.</b> 사주는 큰 흐름을, 자미두수는 그 영역의 사정을 본 것이니, 흐름은 사주로 잡고 구체적인 준비는 자미두수가 짚은 영역에 맞추십시오.`:`한쪽은 무난하고 한쪽은 기울어 있습니다. 기울어진 쪽의 이야기에 조금 더 귀를 기울이십시오.`}
   h+=cStep(6,'정리해 드리겠습니다',cBubble(`<ul class="how" style="margin:0"><li><b>이 사람</b>: ${natureOf(c)}, ${T(a.gname)}의 틀. 힘이 되는 기운은 ${favRank(a)[0]?favRank(a)[0].g:'—'}입니다.</li>${sLv?`<li><b>사주로 본 ${CS.y}년</b>: ${FC(sLv)} ${LV[sLv][0]}</li>`:''}${zlv?`<li><b>자미두수로 본 ${CS.y}년 · 이 영역</b>: ${FC(zlv)} ${ZQL[zlv]}</li>`:''}${agree?`<li>${agree}</li>`:''}</ul>`)+REDW+`<p class="mute">이 상담은 고전의 규칙을 그대로 적용한 해석입니다. 사람의 삶은 사주 밖의 노력과 환경에 더 크게 좌우됩니다. 결정은 실제 사정을 먼저 따지시고, 여기의 풀이는 생각을 정리하는 재료로 쓰십시오.</p><p><button type="button" class="btn ghost" id="csAgain">다른 질문 하기</button> <button type="button" class="btn ghost" onclick="window.print()">인쇄·PDF로 저장</button></p>`,'정리','두 가지 의견을 한데 모읍니다')+`</div>`}
- h+=`<details class="card fold"><summary><h3>이 상담은 왜 이런 순서인가요?</h3></summary><p>실제 상담에서도 먼저 <b>만세력으로 팔자를 세워 사람을 파악</b>하고, 손님의 질문을 듣고 <b>그 질문에 가장 잘 맞는 방법</b>을 고릅니다. 이 앱의 원칙은 이렇습니다.</p><ul class="how"><li><b>자평명리</b>(사주): 모든 풀이의 기본. 타고난 틀, 필요한 기운, 10년·1년의 흐름.</li><li><b>자미두수</b>: 영역(배우자·자녀·부모·일·돈)과 시기를 짚을 때. 태어난 시간이 꼭 필요합니다.</li><li><b>홍국 기문</b>: 사주 숫자로 나와 상대(손님·주인)의 관계를 볼 때.</li><li><b>육효</b>: 사주와 상관없이 '이 일을 해도 될까' 하나의 사안을 물을 때.</li></ul><p class="mute">두 방법이 같은 쪽을 가리키면 무게를 더 두고, 엇갈리면 각자 본 것이 다르다는 뜻으로 읽습니다.</p></details>`;
+ h+=`<details class="card fold"><summary><h3>이 상담은 왜 이런 순서인가요?</h3></summary><p>실제 상담에서도 먼저 <b>만세력으로 팔자를 세워 사람을 파악</b>하고, 손님의 질문을 듣고 <b>그 질문에 가장 잘 맞는 방법</b>을 고릅니다. 이 앱의 원칙은 이렇습니다.</p><ul class="how"><li><b>자평명리</b>(사주): 모든 풀이의 기본. 타고난 틀, 필요한 기운, 10년·1년의 흐름.</li><li><b>자미두수</b>: 영역(배우자·자녀·부모·일·돈)과 시기를 짚을 때. 태어난 시간이 꼭 필요합니다.</li><li><b>홍국기문</b>: 사주 숫자로 나와 상대(손님·주인)의 관계를 볼 때.</li><li><b>육효</b>: 사주와 상관없이 '이 일을 해도 될까' 하나의 사안을 물을 때.</li></ul><p class="mute">두 방법이 같은 쪽을 가리키면 무게를 더 두고, 엇갈리면 각자 본 것이 다르다는 뜻으로 읽습니다.</p></details>`;
  box.innerHTML=h;
  box.querySelectorAll('.cq[data-q]').forEach(b=>b.onclick=()=>{CS.q=b.dataset.q;CS.y=+$('csY').value;renderConsult();setTimeout(()=>{const A=$('csAns');if(A)try{A.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},30)});
  $('csY').onchange=()=>{CS.y=+$('csY').value;renderConsult()};
@@ -1604,7 +1623,7 @@ function renderZiwei(c){
  $('ziwei').querySelectorAll('.zwjump a').forEach(x=>x.onclick=e=>{e.preventDefault();const el=$(x.getAttribute('href').slice(1));if(el){if(el.tagName==='DETAILS')el.open=true;try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(er){}}});
  if(ZQ.show)try{zqRun()}catch(e){}}
 
-// ===================== 홍국 기문 (베타) =====================
+// ===================== 홍국기문 (베타) =====================
 const QM_POS={1:'감',2:'곤',3:'진',4:'손',5:'중',6:'건',7:'태',8:'간',9:'이'},QM_GRID=[[4,9,2],[3,5,7],[8,1,6]];
 const QM_EL=n=>({1:'수',6:'수',2:'화',7:'화',3:'목',8:'목',4:'금',9:'금',5:'토',10:'토'})[n];
 const QM_GEN={'목':'화','화':'토','토':'금','금':'수','수':'목'},QM_KE={'목':'토','토':'수','수':'화','화':'금','금':'목'};
@@ -1863,26 +1882,29 @@ function famGo(i,to,after){const p=load()[i];if(!p)return;try{setForm(p);$('save
 function goMbti(){const el=$('stuMbti');if(el){el.open=true;try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}}
 function fillMatch(p){$('alias2').value=p.alias||'';document.querySelectorAll('input[name=g2]').forEach(r=>r.checked=r.value===p.g);document.querySelectorAll('input[name=cal2]').forEach(r=>r.checked=r.value===p.cal);$('leap2').checked=!!p.leap;$('y2').value=p.y;$('m2').value=p.m;$('d2').value=p.d;const H=p.noTime?null:p.hh;$('hh2').value=H==null?'':(H%12===0?12:H%12);$('mi2').value=H==null?'':(p.mi||0);document.querySelectorAll('input[name=ap2]').forEach(r=>r.checked=H!=null&&r.value===(H>=12?'pm':'am'));try{const k=PLACES.findIndex(x=>x[0]===p.placeName);if(k>=0)$('place2').value=k}catch(e){}}
 let FAMSEL=null;
-const KID3=[['career','진로','사주로 보는 나의 진로','타고난 틀·잘하는 일·계열과 학과'],['stu','성격·MBTI','사주로 보는 성격과 MBTI','고전으로 본 바탕·닮은 MBTI 두 가지'],['learnp','학습법','사주로 보는 학습법','잘 쓰는 머리·공부 습관·과목별 팁']];
-function kidTiles(i){return `<div class="kid3">${KID3.map(k=>`<button type="button" data-kid="${k[0]}" data-i="${i}"><b>${k[1]}</b><span>${k[3]}</span></button>`).join('')}</div>`}
-function wireKid(box){box.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{const i=b.dataset.i,to=b.dataset.kid;if(i===''){location.hash=to;if(to==='stu')setTimeout(goMbti,150)}else famGo(+i,to,to==='stu'?goMbti:null)})}
+const KID3=[['career','진로','사주로 보는 나의 진로','타고난 틀·잘하는 일·계열과 학과'],['mbti','성격·MBTI','사주로 보는 성격과 MBTI','고전으로 본 바탕·닮은 MBTI 두 가지'],['learnp','학습법','사주로 보는 학습법','잘 쓰는 머리·공부 습관·과목별 팁']];
+function kidTiles(i){return `<div class="kid3">${KID3.map(k=>`<button type="button" data-kid="${k[0]}" data-i="${i}"><b>${k[1]}</b><span>${k[3]}</span></button>`).join('')}<button type="button" class="kidrep" data-kid="stu" data-i="${i}"><i>報</i><b>진로 리포트 · 한 장 요약</b><span>세 가지를 한 장에 · 인쇄</span><em>›</em></button></div>`}
+function wireKid(box){box.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{const i=b.dataset.i,to=b.dataset.kid;if(i==='')location.hash=to;else famGo(+i,to)})}
 function renderFamily(){const box=$('family');if(!box)return;const F=famList(),[ms,mb]=curMonth();
  let h=`<div class="card"><button type="button" class="btn" id="famAdd" style="width:100%">+ 가족·지인 추가하기</button><p class="mute" style="margin:8px 0 0">입력 화면에서 <b>별칭</b>과 <b>관계</b>(나·배우자·자녀 등)를 고르고 '이 기기에 저장'을 누르면 여기에 <b>나 → 배우자 → 자녀</b> 순서로 모여요.</p></div>`;
  if(!F.length){box.innerHTML=h+`<div class="card"><h3>아직 저장한 사람이 없어요</h3><p>나와 배우자, 아이들의 사주를 저장해 두면 이번 달 흐름을 한눈에 비교하고, 아이마다 <b>진로·성격과 MBTI·학습법</b>을 바로 볼 수 있어요.</p></div>`;$('famAdd').onclick=famAddF;return}
  if(FAMSEL===null||!F.some(x=>x.i===FAMSEL))FAMSEL=F[0].i;const S=F.find(x=>x.i===FAMSEL),sp=F.find(x=>x.r==='spouse'),me=F.find(x=>x.r==='me');
- h+=`<nav class="famtabs">${F.map(x=>`<button type="button" class="${x.i===FAMSEL?'on':''}" data-fs="${x.i}"><small>${x.lab}</small>${esc(x.p.alias||'이름 없음')}</button>`).join('')}</nav>`;
+ h+=`<nav class="famtabs">${F.map(x=>`<button type="button" class="${x.i===FAMSEL?'on':''}" data-fs="${x.i}"><small>${x.lab===(x.p.alias||'')?'&nbsp;':x.lab}</small>${esc(x.p.alias||'이름 없음')}</button>`).join('')}</nav>`;
  try{const c2=calc(S.p),a2=analyze(c2),pr=period(a2,ms,mb),p=S.p;
   h+=`<div class="card famc"><div class="row2"><div><p class="mute" style="margin:0">${S.lab}</p><h3 style="margin:2px 0 0">${esc(p.alias||'이름 없음')}</h3><p class="mute" style="margin:2px 0 0">${p.y}.${p.m}.${p.d} ${p.cal==='lunar'?'음력':'양력'} · ${p.noTime?'시간 모름':`${String(p.hh).padStart(2,'0')}:${String(p.mi||0).padStart(2,'0')}`} · ${p.g==='male'?'남':'여'}</p></div><div style="text-align:right"><small class="mute">이번 달</small><br>${lvChipS(pr)}</div></div><p style="margin:10px 0 4px"><b>${natureOf(c2)}</b> · ${T(a2.gname)}</p><p class="mute" style="margin:0">${esc(STEMSTORY[c2.P[2].s][2])}</p>`;
   if(S.r==='child')h+=`<h4>우리 아이 사주로 보기</h4>${kidTiles(S.i)}<p class="mute" style="margin:6px 0 0">사주는 아이를 단정하는 답이 아니라, <b>아이와 함께 이야기해 볼 재료</b>예요. 아이의 실제 흥미와 경험을 먼저 존중해 주세요.</p>`;
   h+=`<h4>${S.r==='child'?'더 보기':'이 사람 보기'}</h4><div class="fambtn"><button type="button" class="btn ghost" data-go="reading">사주 풀이</button><button type="button" class="btn ghost" data-go="consult">상담하기</button><button type="button" class="btn ghost" data-go="ziwei">자미두수</button><button type="button" class="btn ghost" data-go="year">신년 보고서</button></div>`;
   if(S.r!=='child')h+=`<details style="margin-top:8px"><summary>이 사람의 진로·성격·학습법도 보기</summary>${kidTiles(S.i)}</details>`;
   if(me&&sp&&(S.r==='me'||S.r==='spouse'))h+=`<button type="button" class="btn" id="couple" style="width:100%;margin-top:10px">${esc(me.p.alias)} ↔ ${esc(sp.p.alias)} 부부 궁합 보기</button>`;
-  h+=`</div>`}catch(e){h+='<div class="card"><p>이 사람의 사주를 계산하지 못했어요.</p></div>'}
+  h+=`<div class="famdel" id="famDel"><button type="button" class="linkb" id="famDelB">이 사람 지우기</button></div></div>`}catch(e){h+='<div class="card"><p>이 사람의 사주를 계산하지 못했어요.</p></div>'}
  h+=`<div class="card"><h3>가족 한눈에 — 이번 달</h3><ul class="say">${F.map(x=>{try{const c2=calc(x.p),a2=analyze(c2),pr=period(a2,ms,mb);return `<li><b>${x.lab}</b><span class="v">${esc(x.p.alias||'')} · ${natureOf(c2)} ${lvChipS(pr)}</span></li>`}catch(e){return ''}}).join('')}</ul><p class="mute" style="margin:6px 0 0">${SH[ms]}${BH[mb]}월의 기운이 각자의 사주에 맞는지를 본 참고 표시예요.</p></div>`;
- h+=`<p class="mute">생년월일시는 이 기기에만 저장돼요. 사주판의 '백업'으로 파일로 옮길 수 있어요.</p>`;
+ h+=`<p class="mute">생년월일시는 이 기기에만 저장돼요. 사주원국 화면의 '백업'으로 파일로 옮길 수 있어요. 여럿이 쓰는 기기라면 다 본 뒤 지워 주세요.</p><div class="famdel" id="famAll" style="text-align:center"><button type="button" class="linkb" id="famAllB">저장한 사주 모두 지우기</button></div>`;
  box.innerHTML=h;$('famAdd').onclick=famAddF;
  box.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{FAMSEL=+b.dataset.fs;renderFamily()});
  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>famGo(S.i,b.dataset.go));wireKid(box);
+ const dz=(boxId,btnId,msg,fn)=>{const b=$(btnId);if(!b)return;b.onclick=()=>{$(boxId).innerHTML=`<div class="delq"><b>${msg}</b><span>되돌릴 수 없어요.</span><div><button type="button" class="btn danger" data-y>지우기</button><button type="button" class="btn ghost" data-n>취소</button></div></div>`;$(boxId).querySelector('[data-y]').onclick=fn;$(boxId).querySelector('[data-n]').onclick=()=>renderFamily()}};
+ dz('famDel','famDelB',`'${esc(S.p.alias||'이름 없음')}' 사주를 지울까요?`,()=>delProfile(S.i));
+ dz('famAll','famAllB',`저장한 ${F.length}명의 사주를 모두 지울까요?`,()=>delProfile('all'));
  const cp=$('couple');if(cp)cp.onclick=()=>{famGo(me.i,'match',()=>{fillMatch(sp.p);$('f2').dispatchEvent(new Event('submit',{cancelable:true}))})}}
 function fillWho(p){let smp=false;try{smp=p===SAMPLE}catch(e){}const r=smp?'':(p.rel||(p.alias?relOf(p):'')),lab=smp?'예시':(REL_NM[r]||''),mf=p.g==='male'?'남':p.g==='female'?'여':'';
  const H=`<span class="wt-k">지금 보는 사람</span><span class="wt-n">${esc(p.alias||'이름 없음')}</span>${lab?`<span class="wt-r">${lab}</span>`:''}<span class="wt-d">${p.y}.${p.m}.${p.d} ${p.cal==='lunar'?'음력':'양력'}${mf?' · '+mf:''}</span><button type="button" class="wt-b">다른 사람 ▸</button>`;
@@ -1981,11 +2003,11 @@ function renderLiuyao(){const now=lyNow(),box=$('liuyao');
  const nMv=g.chg.filter(x=>x).length,iu=GUA_UP.indexOf(g.up),il=GUA_UP.indexOf(g.lo),D=GUA_D[iu][il],D2=g.name2?GUA_D[GUA_UP.indexOf(g.up2)][GUA_UP.indexOf(g.lo2)]:null;
  const mood=['g2','g1'].includes(J.lv[0])?'좋은 쪽':J.lv[0]==='n'?'반반':'아쉬운 쪽';
  const sum=`<p><b>① 괘가 말하는 분위기</b> — 이 일은 <b>${g.name}</b>의 모습이에요. ${D[0]} ${J.lv[0].startsWith('g')?D[1]:J.lv[0].startsWith('b')?D[2]:D[1]+' 다만 '+D[2]}</p>
- <p><b>② 물으신 일의 중심</b> — ${qd[4]} 이 효(${J.yong.gz} ${J.yong.lq})가 이번 점의 <b>용신</b>이에요. 판단은 <span class="chip ${J.lv[0]}">${J.lv[1]} ${J.lv[2]}</span> — ${LY_LVTXT[J.lv[0]]}</p>
+ <p><b>② 물으신 일의 중심</b> — ${qd[4]} 이 효(${J.yong.gz} ${J.yong.lq})가 이번 점의 <b>용신</b>이에요. 판단은 <span class="chip ${J.lv[0]}">${ICO(J.lv[0])}${J.lv[2]}</span> — ${LY_LVTXT[J.lv[0]]}</p>
  <p><b>③ 앞으로의 흐름</b> — ${g.name2?`움직이는 줄이 ${nMv}개라 괘가 <b>${g.name2}</b>(${g.kw2})${JO(g.kw2,'으로','로')} 바뀌어요. 지금은 '${g.kw}'의 모습이지만, 일은 '${g.kw2}' 쪽으로 흘러간다고 봐요. ${D2[0].split('.')[0]}.`:'움직이는 줄이 없어 괘가 바뀌지 않아요. 지금의 모습이 당분간 그대로 이어진다고 봐요. 큰 반전보다는 현재 흐름 안에서 결과가 나와요.'}</p>
  <p><b>④ 그래서</b> — ${D[3]}${D2?` 흘러갈 방향(${g.name2})에 맞춰서는, ${D2[3]}`:''}</p>`;
  box.innerHTML=`<div class="card"><p class="mute" style="margin:0">${esc(qd[1])} · 던진 때 ${now.label}</p>${LY.text?`<h3 style="margin-top:4px">"${esc(LY.text)}"</h3>`:''}${lyFig(g)}
- <div class="card hero" style="margin:10px 0 0;padding:14px"><p class="mute" style="margin:0">한마디로</p><p class="lead" style="margin:4px 0 0"><span class="chip ${J.lv[0]}">${J.lv[1]} ${J.lv[2]}</span> <b>${g.name}</b>${g.name2?` → <b>${g.name2}</b>`:''} — '${g.kw}'${g.name2?`에서 '${g.kw2}'${JO(g.kw2,'으로','로')}`:''}. 물으신 일은 <b>${mood}</b>으로 봐요.</p></div>
+ <div class="card hero" style="margin:10px 0 0;padding:14px"><p class="mute" style="margin:0">한마디로</p><p class="lead" style="margin:4px 0 0"><span class="chip ${J.lv[0]}">${ICO(J.lv[0])}${J.lv[2]}</span> <b>${g.name}</b>${g.name2?` → <b>${g.name2}</b>`:''} — '${g.kw}'${g.name2?`에서 '${g.kw2}'${JO(g.kw2,'으로','로')}`:''}. 물으신 일은 <b>${mood}</b>으로 봐요.</p></div>
  <h3 style="margin-top:14px">괘 풀이</h3>${lyGuaCard(g.up,g.lo,g.name2?'지금의 모습 (본괘)':'얻은 괘')}${g.name2?`<p class="mute" style="text-align:center;margin:6px 0">↓ 움직이는 줄 ${nMv}개가 바뀌어</p>${lyGuaCard(g.up2,g.lo2,'흘러갈 방향 (변괘)')}`:''}
  <h3 style="margin-top:14px">종합 풀이</h3><div class="syn">${sum}</div>${REDW}
  <details class="card fold" open><summary><h3>판단의 근거 — 왜 이렇게 봤나요?</h3></summary><p>육효는 괘의 이름보다 <b>용신(물은 일의 중심 효)이 힘이 있는지</b>로 길흉을 정해요. 아래는 이번 괘에서 찾은 근거예요.</p><ul class="how">${J.notes.map(n=>`<li>${n}</li>`).join('')}</ul></details>
@@ -1997,10 +2019,11 @@ function renderLiuyao(){const now=lyNow(),box=$('liuyao');
 function yaoHTML(v,small){const y=v%2,c=v===6||v===9;return `<div class="yao ${small?'sm':''}">${y?'<i class="full"></i>':'<i></i><i></i>'}${c?`<b>${v===9?'○':'×'}</b>`:''}</div>`}
 
 // ===================== 4체계 허브 =====================
+function hubQ(){return `<details class="hubq2"><summary>네 가지 눈은 뭐가 달라요? ▾</summary><table class="cmp"><tr><th></th><th>무엇을 보나</th><th>잘 맞는 질문</th></tr><tr><th><a href="#reading">자평명리</a></th><td>여덟 글자의 오행·십신</td><td>나는 어떤 사람? 올해·10년 흐름은?</td></tr><tr><th><a href="#ziwei">자미두수</a></th><td>별 14개가 12궁에 놓인 자리</td><td>일·재물·관계 중 어디가 강할까?</td></tr><tr><th><a href="#qimen">홍국기문</a></th><td>간지를 숫자로 바꾼 9칸 판</td><td>나와 주변의 관계 구도는? (심화)</td></tr><tr><th><a href="#liuyao">육효</a></th><td>동전 6번으로 얻은 괘</td><td>지금 이 고민, 흐름이 어때?</td></tr></table><p class="mute" style="margin:6px 0 0">처음이라면 <b>자평명리</b>부터 보세요. 네 체계는 계산법이 달라 결과가 엇갈릴 수 있고, 어느 하나가 정답은 아니에요. 출생 시간을 모르면 자미두수·홍국은 볼 수 없어요. 아래 메뉴 <b>命 내 사주</b>의 탭에서 체계를 바꿔 볼 수 있어요.</p></details>`}
 function hubHTML(c,a){let zw='',qm='';if(c.noTime)zw='시간이 있어야 해요';else try{const z=zwCalc(c),P=z.palaces.map(zwPal),m=P.find(p=>p.name==='명궁');zw=`명궁 ${m.major.map(s=>s.n).join('·')||'주성 없음'}`}catch(e){zw='명반'}
  try{const q=qmCalc(c);qm=`중궁 ${q.ti[5]}/${q.di[5]}`}catch(e){}
- return `<div class="hub hub3"><a href="#reading" class="hb h1"><b>子平</b><span>나는 어떤 사람?</span><em>자평명리 · 성향과 10년·1년 흐름</em></a><a href="#ziwei" class="hb h2"><b>紫微</b><span>어디가 강할까?</span><em>자미두수 · 삶의 12영역 지도</em></a><a href="#liuyao" class="hb h4"><b>六爻</b><span>이 고민, 해도 될까?</span><em>육효 · 질문 하나를 동전으로</em></a></div><a href="#qimen" class="otherv">다른 관점으로 보기 · <b>홍국 기문</b> (한국식 기문, 숫자 아홉 궁) →</a>
-<details class="card fold hubq"><summary><h3 style="font-size:16px">네 가지는 뭐가 달라요?</h3></summary><p>같은 생년월일시를 서로 다른 눈으로 봐요. <b>처음이라면 자평명리부터</b> 보세요. 나머지는 '다른 각도에서 한 번 더' 보는 재미예요.</p><table class="cmp"><tr><th></th><th>무엇을 보나</th><th>잘 맞는 질문</th></tr><tr><th>자평명리</th><td>여덟 글자의 오행·십신</td><td>나는 어떤 사람? 올해·10년 흐름은?</td></tr><tr><th>자미두수</th><td>별 14개가 12궁에 놓인 자리</td><td>일·재물·관계 중 어디가 강할까?</td></tr><tr><th>홍국 기문</th><td>간지를 숫자로 바꾼 9칸 판</td><td>나와 주변의 관계 구도는? (심화)</td></tr><tr><th>육효</th><td>동전 6번으로 얻은 괘</td><td>지금 이 고민, 흐름이 어때?</td></tr></table><p class="mute">네 체계는 계산법이 달라서 결과가 엇갈릴 수 있어요. 어느 하나가 '정답'이 아니라 참고 관점이에요. 생년월일이 같아도 출생 시간을 모르면 자미두수·홍국은 볼 수 없어요.</p></details>`}
+ return `<div class="hub hub3"><a href="#reading" class="hb h1"><b>子平</b><span>나는 어떤 사람?</span><em>자평명리 · 성향과 10년·1년 흐름</em></a><a href="#ziwei" class="hb h2"><b>紫微</b><span>어디가 강할까?</span><em>자미두수 · 삶의 12영역 지도</em></a><a href="#liuyao" class="hb h4"><b>六爻</b><span>이 고민, 해도 될까?</span><em>육효 · 질문 하나를 동전으로</em></a></div><a href="#qimen" class="otherv">다른 관점으로 보기 · <b>홍국기문</b> (한국식 기문, 숫자 아홉 궁) →</a>
+<details class="card fold hubq"><summary><h3 style="font-size:16px">네 가지는 뭐가 달라요?</h3></summary><p>같은 생년월일시를 서로 다른 눈으로 봐요. <b>처음이라면 자평명리부터</b> 보세요. 나머지는 '다른 각도에서 한 번 더' 보는 재미예요.</p><table class="cmp"><tr><th></th><th>무엇을 보나</th><th>잘 맞는 질문</th></tr><tr><th>자평명리</th><td>여덟 글자의 오행·십신</td><td>나는 어떤 사람? 올해·10년 흐름은?</td></tr><tr><th>자미두수</th><td>별 14개가 12궁에 놓인 자리</td><td>일·재물·관계 중 어디가 강할까?</td></tr><tr><th>홍국기문</th><td>간지를 숫자로 바꾼 9칸 판</td><td>나와 주변의 관계 구도는? (심화)</td></tr><tr><th>육효</th><td>동전 6번으로 얻은 괘</td><td>지금 이 고민, 흐름이 어때?</td></tr></table><p class="mute">네 체계는 계산법이 달라서 결과가 엇갈릴 수 있어요. 어느 하나가 '정답'이 아니라 참고 관점이에요. 생년월일이 같아도 출생 시간을 모르면 자미두수·홍국은 볼 수 없어요.</p></details>`}
 
 
 
@@ -2132,14 +2155,8 @@ function renderStu(){const box=$('stu');if(!box)return;const c=ME,a=MEA;if(!c||!
  const cnt=[0,0,0,0,0];c.P.slice(0,n).forEach(x=>{cnt[SEL[x.s]]++;cnt[BEL[x.b]]++});const mx=Math.max(...cnt),many=EN.filter((e,i)=>cnt[i]===mx),none=EN.filter((e,i)=>cnt[i]===0);
  const gt=a.gt,gG=GRP[gt],favT=[...fav];
  // 1. 진로
- let h=`<div class="hub hub2"><a href="#career" class="hb h1"><b>職</b><span>사주로 보는 나의 진로</span><em>왜 이 길인지 · 조합 · 일하는 방식 · 대운 시간표</em></a><a href="#learnp" class="hb h4"><b>學</b><span>사주로 보는 학습법</span><em>강점·약점 · 노트 · 시험 · 과목별 · 플래너</em></a></div>`;
- h+=`<div class="card"><div class="row2"><h3>${esc(c.p.alias||'이 사주')}의 진로 리포트</h3><button type="button" class="linkb" id="stuPrint">인쇄 ↗</button></div>${REDW}<p class="mute" style="margin:0">사주는 적성을 '정하는' 검사가 아니라 이야기를 여는 도구예요. 실제 진로는 흥미·성적·경험·검사 결과와 함께 정하세요.</p></div>`;
- h+=`<details class="card fold" open><summary><h3>① 사주로 보는 나의 진로</h3></summary><ul class="say">
- <li><b>타고난 틀</b><span class="v">${T(a.gname)} — 태어난 달이 나에게 <b>${T(gt)}</b>${JO(gt,'이에요','예요')}. 명리에서 직업 적성을 볼 때 가장 먼저 보는 자리예요.<br>어울리는 분야: <b>${STU_TG[gt].join(' · ')}</b><br><span class="mute">${STU_GRP[gG]}</span></span></li>
- <li><b>힘이 되는 기운</b><span class="v">${favT.map(g=>`<b>${g}</b>(${STU_GRP[g]})`).join(', ')||'—'}<br><span class="mute">월지의 십성이나 용신 쪽 십성에 맞는 직업을 가진 사람의 만족도가 높았다는 연구가 있어요(최영선 2005).</span></span></li>
- <li><b>오행 분야</b><span class="v">먼저 볼 분야: ${(()=>{const ef=elField(c,a);return (ef.favE.map(x=>`<b>${x.e}</b>(${STU_EL[x.e]})`).join(', ')||'—')+`<br><span class="mute">반기는 기운의 오행이 첫째예요. 가장 많은 오행 ${ef.many.map(x=>x.e).join('·')}은(는) 마음이 끌리는 분야로 참고해요. 자세한 표는 '진로 앱'에 있어요.</span>`})()}</span></li>
- <li><b>함께 보는 강점</b><span class="v">${(()=>{const s=strengthCodes(c,a);return s.top.map(k=>`<b>${k}</b> ${SCD[k][0]}`).join(' · ')})()}</span></li></ul>${careerTriad(c,a)}${trackHTML(c,a)}
- <p class="mute">근거: 십성·오행별 직업 분류는 박영창(2011, 공주대 박사논문)을 김민숙·류성태(2024)가 정리한 표를 학생용으로 줄여 옮겼어요. 같은 사주라도 해석 방법(격국·용신·오행)에 따라 결과가 달라질 수 있다는 지적이 있어요(심광숙 2018).</p></details>`;
+ let h='';
+
  // 2. MBTI
  const ax=k=>{const r=NAX[k];return (r.t?stems.filter(x=>r.t.includes(x)).length:0)+(r.d.includes(a.ds)?1:0)};
  const pair=[['E','I'],['S','N'],['T','F'],['J','P']],lean=pair.map(([x,y])=>{const X=ax(x),Y=ax(y);return {x,y,X,Y,pick:X>Y?x:Y>X?y:'?'}});
@@ -2159,7 +2176,7 @@ function renderStu(){const box=$('stu');if(!box)return;const c=ME,a=MEA;if(!c||!
   <p class="mute" style="margin-top:2px">이 유형이 함께 모인 큰 무리(${fnOf(m)})는 ${MB4[fnOf(m)][0]} 쪽이에요.</p>
   <p><b>힘이 빠지는 환경</b>: ${M.hard}<br><b>키우면 좋은 점</b>: ${M.grow}</p>
   <div class="syn"><p style="margin:0"><b>사주 진로와 이어 보기</b> — ${sh.length?`사주 쪽(${T(gt)}·반기는 기운)과 <b>함께 가리키는 말: ${sh.map(w=>`<b class="kw">${w}</b>`).join(' ')}</b>. 위 목록에서 진하게 표시된 일이 두 관점이 겹치는 후보예요.`:`사주 쪽은 <b>${CR_WHY[gt].job.slice(0,2).join(', ')}</b>, 이 유형은 <b>${M.jobs.slice(0,2).join(', ')}</b>을 가리켜 직업 이름은 겹치지 않아요. 이럴 땐 <b>사주의 분야에서 이 유형의 방식으로</b> 일하는 길을 생각해 보세요. 같은 분야에도 여러 역할이 있으니, <b>${CR_WHY[gt].job[0]}</b> 분야 안에서 '${M.how[0]}' 같은 장점을 쓸 수 있는 자리를 찾아보세요.`}</p></div></div>`};
- h+=`<details class="card fold" open id="stuMbti"><summary><h3>② 사주로 보는 성격과 MBTI</h3></summary>${persClassic(c,a)}
+ let mbH=`<div class="card" id="stuMbti">${persClassic(c,a)}
  <h4>MBTI로 이어 보기</h4><p>MBTI는 융의 심리유형론을 바탕으로 마이어스 모녀가 만든 성격 선호 검사예요. 네 가지 질문 — <b>힘을 어디서 얻나(E/I)</b>, <b>무엇을 믿나(S/N)</b>, <b>어떻게 결정하나(T/F)</b>, <b>어떻게 생활하나(J/P)</b> — 에 대한 나의 쪽을 보여 줘요. 이 리포트는 사주 글자와 MBTI 지표가 겹친 연구 결과(나남임 2011, 98명)를 이 사주에 적용해 <b>닮은 유형 두 가지</b>를 골라 진로와 이어 봐요.</p>
  <h4>네 가지 지표 — 사주의 어느 글자가 가리키나</h4>
  <div class="tl">${lean.map((L,i)=>{const ex=ev(L.x),ey=ev(L.y);return `<div><b>${AXN[L.x]} ${L.x}<br>${AXN[L.y]} ${L.y}</b><span>${L.pick==='?'?'<b>반반</b>':`<b>${AXN[L.pick]}(${L.pick})</b> 쪽 — ${AXD[L.pick]}`}<small>${L.x}: ${ex.join(', ')||'근거 글자 없음'}<br>${L.y}: ${ey.join(', ')||'근거 글자 없음'}</small></span><span class="chip">${L.pick==='?'?'?':L.pick}</span></div>`}).join('')}</div>
@@ -2169,16 +2186,21 @@ function renderStu(){const box=$('stu');if(!box)return;const c=ME,a=MEA;if(!c||!
  <label class="whf" style="display:block;margin-top:10px"><span class="mute">실제로 검사한 MBTI가 있다면 골라 보세요 — 그 유형도 진로와 이어 보여 드려요</span><select id="stuMb"><option value="">모름 / 검사 안 함</option>${MBTIS.map(m=>`<option${m===my?' selected':''}>${m}</option>`).join('')}</select></label>
  <div id="stuCmp"></div>
  <p class="mute">근거: 유형별 주기능·일하는 방식은 Myers(1980, 『Gifts Differing』)의 유형 역동 이론, 유형별로 잘 맞는 일은 Tieger 외(2021, 『Do What You Are』 6판)의 직업 만족 요인과 MBTI 매뉴얼의 네 기능 무리(ST·SF·NF·NT)를 바탕으로 이 앱이 쉬운 말로 다시 정리했어요.</p>
- <p class="redw" style="margin-top:10px">⚠ 사주로 MBTI를 알아낼 수는 없어요. 사주와 MBTI를 잇는 연구는 표본이 작거나 한 지역이고 통계적 유의성 검정 없이 빈도를 비교한 것이라 겹치는 정도는 약해요. MBTI도 직업을 정해 주는 검사가 아니라 선호를 보여 주는 도구예요. 실제 유형은 공식 검사로 확인하고, 여기서는 '닮은 점·다른 점'을 이야기하는 재료로만 쓰세요.</p></details>`;
+ <p class="redw" style="margin-top:10px">⚠ 사주로 MBTI를 알아낼 수는 없어요. 사주와 MBTI를 잇는 연구는 표본이 작거나 한 지역이고 통계적 유의성 검정 없이 빈도를 비교한 것이라 겹치는 정도는 약해요. MBTI도 직업을 정해 주는 검사가 아니라 선호를 보여 주는 도구예요. 실제 유형은 공식 검사로 확인하고, 여기서는 '닮은 점·다른 점'을 이야기하는 재료로만 쓰세요.</p></div>`;
  // 3. 학습법
- h+=`<details class="card fold" open><summary><h3>③ 사주로 보는 학습법</h3></summary>${percHTML(c,a)}<h4>나의 학습 코드</h4>${codesHTML(c,a)}</details>`;
- h+=`<div class="card"><h4>진로 상담에서 나눠 볼 질문</h4><ul class="how"><li>위의 어울리는 분야 중 실제로 해 보고 싶은 것과 전혀 아닌 것은?</li><li>사주가 가리키는 경향(${lean.map(L=>L.pick).join('')})과 내가 느끼는 나는 어디가 같고 어디가 다를까?</li><li>강점 코드 중 학교생활에서 이미 쓰고 있는 것은? 아직 써 보지 않은 것은?</li><li>올해 공부 계획에 바로 넣어 볼 학습법 하나는?</li></ul></div>`;
- box.innerHTML=h;
+ {const sc=strengthCodes(c,a),g0=SCG.find(g=>g[0]===sc.top[0]||g[1]===sc.top[0])||[];
+ h+=`<div class="card stusum"><div class="row2"><h3>한 장 요약</h3><button type="button" class="linkb" id="stuPrint">인쇄 ↗</button></div>
+ <a href="#career" class="ssr"><i>職</i><div><b>진로</b><p>${esc(a.gname)} — 어울리는 분야 <em>${STU_TG[gt].slice(0,3).join(' · ')}</em></p><small>힘이 되는 기운: ${favT.join('·')||'—'}</small></div><span>자세히 ›</span></a>
+ <a href="#mbti" class="ssr"><i>性</i><div><b>성격과 MBTI</b><p>${natureOf(c)} · 닮은 유형 <em>${T1}</em>(${MBT[T1].nick}) · <em>${T2}</em></p><small>${esc(MBT[T1].core)}</small></div><span>자세히 ›</span></a>
+ <a href="#learnp" class="ssr"><i>學</i><div><b>학습법</b><p>강점 코드 <em>${sc.top.join('·')}</em>${g0[3]?` · ${esc(g0[3])}`:''}</p><small>${g0[5]?esc(g0[5]):'잘 쓰는 머리·공부 순서·과목별 전략'}</small></div><span>자세히 ›</span></a>
+ ${REDW}<p class="mute" style="margin:8px 0 0">사주는 적성을 '정하는' 검사가 아니라 이야기를 여는 도구예요. 실제 진로는 흥미·성적·경험·검사 결과와 함께 정하세요.</p></div>`}
+ h+=`<div class="card"><h4>진로 상담에서 나눠 볼 질문</h4><ul class="how"><li>어울리는 분야 중 실제로 해 보고 싶은 것과 전혀 아닌 것은?</li><li>사주가 가리키는 경향(${lean.map(L=>L.pick).join('')})과 내가 느끼는 나는 어디가 같고 어디가 다를까?</li><li>강점 코드 중 학교생활에서 이미 쓰고 있는 것은? 아직 써 보지 않은 것은?</li><li>올해 공부 계획에 바로 넣어 볼 학습법 하나는?</li></ul></div>`;
+ box.innerHTML=h;try{$('mbti').innerHTML=mbH}catch(e){}
  const cmp=()=>{const m=$('stuMb').value;try{localStorage.setItem('myeongri.mbti.'+(c.p.alias||'me'),m)}catch(e){}
   if(!m){$('stuCmp').innerHTML='';return}const f=(m[1]+m[2]).replace(/S(T|F)/,'S$1').replace(/N(T|F)/,'N$1');
   $('stuCmp').innerHTML=`<div class="syn" style="margin-top:8px"><p style="margin:0"><b>${m}</b>와 사주 경향 비교: ${lean.map((L,i)=>`${m[i]}${L.pick==='?'?'(사주는 반반)':m[i]===L.pick?' ✓ 같음':' ≠ 다름'}`).join(' · ')}</p><p class="mute" style="margin:4px 0 0">다른 지표는 '틀렸다'가 아니라, 타고난 경향과 자라며 쓰게 된 모습의 차이일 수 있어요.</p></div>${m===T1||m===T2?`<p>${m}${JO(m,'은','는')} 위에서 본 닮은 유형과 같아요.</p>`:tcard(m,'내가 검사한 유형')}`};
  $('stuMb').onchange=cmp;cmp();
- $('stuPrint').onclick=()=>{location.hash='stu';box.querySelectorAll('details').forEach(d=>d.open=true);setTimeout(()=>window.print(),200)}}
+ $('stuPrint').onclick=()=>{location.hash='stu';setTimeout(()=>window.print(),200)}}
 
 // ===================== 신년 보고서 =====================
 let YR=null;
@@ -2276,7 +2298,7 @@ function whZw(c,y,m,d,hb,cat){try{const z=zwCalc(c),P=z.palaces.map(zwPal),ho=z.
 const WH_TIP={비겁:'경쟁·협력의 기운이 들어와요. 내 소신을 분명히 하되 상대 의견을 인정하는 말 한마디가 힘이 돼요.',식상:'표현·아이디어의 기운이 들어와요. 말이 잘 풀리는 만큼 말이 앞서지 않게 핵심 세 가지만 정해 두세요.',재성:'실속·결과의 기운이 들어와요. 숫자·사례·근거 중심으로 답하면 설득력이 커져요.',관성:'책임·규칙의 기운이 들어와요. 형식·시간·절차를 정확히 지키는 것이 신뢰가 돼요.',인성:'배움·준비의 기운이 들어와요. 미리 정리한 자료와 조언을 믿고 차분히 풀어 가세요.'};
 function renderWhen(){const box=$('when');if(!box)return;const c=ME,a=MEA;if(!c||!a){box.innerHTML='<div class="card"><p>먼저 사주를 입력해 주세요.</p></div>';return}
  if(!WH){const n=new Date(),f=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;WH={mode:'day',date:f(n),end:f(new Date(n.getFullYear(),n.getMonth(),n.getDate()+13)),time:'14:00',cat:'exam',steps:'',show:false}}
- box.innerHTML=`<div class="card"><div class="seg" id="whM"><button type="button" data-m="day" class="${WH.mode==='day'?'on':''}">하루</button><button type="button" data-m="range" class="${WH.mode==='range'?'on':''}">기간</button></div><div class="whf"><label>${WH.mode==='range'?'시작일':'날짜'}<input type="date" id="whD" value="${WH.date}"></label>${WH.mode==='range'?`<label>마지막 날<input type="date" id="whE" value="${WH.end}"></label>`:`<label>시작 시각<input type="time" id="whT" value="${WH.time}"></label>`}<label class="full">무슨 일인가요?<select id="whC">${WH_CAT.map(x=>`<option value="${x[0]}"${x[0]===WH.cat?' selected':''}>${x[1]}</option>`).join('')}</select></label>${WH.mode==='range'?'<p class="mute full" style="margin:0">출장·시험 기간처럼 흐름을 보거나, 이사·계약처럼 기간 안에서 날을 고를 때 써요. 최대 62일.</p>':`<label class="full">일정 순서 (선택 · 한 줄에 하나, "이름 분")<textarea id="whS" rows="4" placeholder="예)\n구상·발표 20\n휴식 10\n토론 구상 15\n상호토론 30">${esc(WH.steps)}</textarea></label>`}</div><button type="button" class="btn" id="whGo" style="width:100%;margin-top:10px">${WH.mode==='range'?'이 기간 보기':'이 날 보기'}</button><p class="mute" style="margin:8px 0 0">${esc(c.p.alias||'이 사주')}의 사주로 봐요. 다른 사람으로 보려면 오늘 탭의 가족 목록에서 바꾸세요.</p></div><div id="whOut"></div>`;
+ box.innerHTML=`<div class="card"><div class="seg" id="whM"><button type="button" data-m="day" class="${WH.mode==='day'?'on':''}">하루</button><button type="button" data-m="range" class="${WH.mode==='range'?'on':''}">기간</button></div><div class="whf"><label>${WH.mode==='range'?'시작일':'날짜'}<input type="date" id="whD" value="${WH.date}"></label>${WH.mode==='range'?`<label>마지막 날<input type="date" id="whE" value="${WH.end}"></label>`:`<label>시작 시각<input type="time" id="whT" value="${WH.time}"></label>`}<label class="full">무슨 일인가요?<select id="whC">${WH_CAT.map(x=>`<option value="${x[0]}"${x[0]===WH.cat?' selected':''}>${x[1]}</option>`).join('')}</select></label>${WH.mode==='range'?'<p class="mute full" style="margin:0">출장·시험 기간처럼 흐름을 보거나, 이사·계약처럼 기간 안에서 날을 고를 때 써요. 최대 62일.</p>':`<label class="full">일정 순서 (선택 · 한 줄에 하나, "이름 분")<textarea id="whS" rows="4" placeholder="예)\n구상·발표 20\n휴식 10\n토론 구상 15\n상호토론 30">${esc(WH.steps)}</textarea></label>`}</div><button type="button" class="btn" id="whGo" style="width:100%;margin-top:10px">${WH.mode==='range'?'이 기간 보기':'이 날 보기'}</button><p class="mute" style="margin:8px 0 0">${esc(c.p.alias||'이 사주')}의 사주로 봐요. 다른 사람으로 보려면 아래 메뉴 <b>家 가족</b>에서 사람을 고르세요.</p></div><div id="whOut"></div>`;
  box.querySelectorAll('#whM [data-m]').forEach(b=>b.onclick=()=>{WH.mode=b.dataset.m;WH.show=false;renderWhen()});
  $('whGo').onclick=()=>{WH.date=$('whD').value;WH.cat=$('whC').value;if(WH.mode==='range'){WH.end=$('whE').value}else{WH.time=$('whT').value||'09:00';WH.steps=$('whS').value}WH.show=true;WH.mode==='range'?whRange():whResult()};
  if(WH.show)(WH.mode==='range'?whRange():whResult())}
@@ -2331,9 +2353,9 @@ function whResult(){const c=ME,a=MEA,out=$('whOut');if(!WH.date){out.innerHTML='
  out.innerHTML=h;
  $('whLy').onclick=()=>{LY={q:cat[3],tosses:[]};location.hash='liuyao';renderLiuyao()};
  try{out.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
-function route(){const v=(location.hash||'#today').slice(1);const ok=['today','folk','consult','family','chart','reading','ask','match','study','ziwei','qimen','liuyao','when','year','stu','career','learnp'].includes(v)?v:'today';
+function route(){const v=(location.hash||'#today').slice(1);const ok=['today','folk','consult','family','chart','reading','ask','match','study','ziwei','qimen','liuyao','when','year','stu','career','learnp','mbti'].includes(v)?v:'today';
  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));try{if(route._last!==ok)window.scrollTo(0,0)}catch(e){}route._last=ok;document.querySelectorAll('.subnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));if(ok==='family')try{renderFamily()}catch(e){}if(ok==='folk')try{renderFolk()}catch(e){console.error(e)}
- document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(['ask','liuyao','when'].includes(ok)?'consult':ok==='match'?'family':['reading','ziwei','qimen'].includes(ok)?'chart':['year','stu','career','learnp','folk'].includes(ok)?'today':ok))&&a.setAttribute('aria-current','page'))}
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(['ask','liuyao','when'].includes(ok)?'consult':ok==='match'?'family':['reading','ziwei','qimen'].includes(ok)?'chart':['year','stu','career','learnp','mbti','folk'].includes(ok)?'today':ok))&&a.setAttribute('aria-current','page'))}
 window.addEventListener('hashchange',()=>{route();if(location.hash==='#consult')try{renderConsult()}catch(e){}});route();
 
 // 예시로 시작
