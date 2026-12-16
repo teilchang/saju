@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#17171c,#eceef2);--mute:light-dark(#5d6170,#a3a8b5);--line:light-dark(#e3e4e8,#2a2f39);--band:light-dark(#1c2433,#1a2130);--card:light-dark(#f4f5f7,#171b22);--seal:#d9412b;--pri:light-dark(#26365a,#4f6aa3);--wood:#2f8a57;--fire:#d9412b;--earth:#c4952b;--metal:light-dark(#e9ebee,#c9ced6);--water:#1f2a44}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#17171c,#eceef2);--mute:light-dark(#5d6170,#a3a8b5);--line:light-dark(#e3e4e8,#2a2f39);--band:light-dark(#1c2433,#1a2130);--card:light-dark(#f4f5f7,#171b22);--seal:#d9412b;--pri:light-dark(#26365a,#4f6aa3);--cta:light-dark(#b0503c,#c4664f);--wood:#2f8a57;--fire:#d9412b;--earth:#c4952b;--metal:light-dark(#e9ebee,#c9ced6);--water:#1f2a44}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -255,7 +255,7 @@ form.in .seg label{margin:0;display:flex;align-items:center;justify-content:cent
 form.in .seg input{width:auto;min-height:0}
 #lessons{display:none}
 form.in .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}form.in .pair .seg{gap:4px}form.in .pair .seg label{font-size:14px;gap:3px}
-.btn{min-height:46px;border-radius:10px;border:0;background:var(--pri);color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
+.btn{min-height:46px;border-radius:10px;border:0;background:var(--cta);color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--seal);outline-offset:2px}
 .confirm{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
@@ -1391,7 +1391,7 @@ function renderToday(c,a,isSample){
  let pOff0=false;try{pOff0=localStorage.getItem('myeongri.purpose')==='off'}catch(e){}
  if(!gOff&&!isSample&&pOff0)h+=guideHTML();
  {let pOff=false;try{pOff=localStorage.getItem('myeongri.purpose')==='off'}catch(e){}
- if(!isSample&&!pOff)h+=`<div class="card purp" id="purpC"><div class="row2"><h3 style="margin:0">무엇이 궁금해서 오셨나요?</h3><button type="button" class="linkb" id="purpX" aria-label="닫기">닫기 ✕</button></div><p class="mute" style="margin:4px 0 8px">고르면 맞는 화면으로 바로 가요.</p>
+ if(!isSample&&!pOff)h+=`<div class="card purp" id="purpC"><div class="row2"><h3 style="margin:0">무엇이 궁금해서 오셨나요?</h3><button type="button" class="linkb" id="purpX">건너뛰기 ✕</button></div><p class="mute" style="margin:4px 0 8px">고르면 맞는 화면으로 바로 가요. 고르지 않고 아래 내 사주부터 봐도 돼요.</p>
  <div class="purl"><a href="#mbti" data-p="1"><b>①</b>나를 알고 싶어요<small>성격과 강점</small></a><a href="#year" data-p="1"><b>②</b>올해 흐름<small>신년 보고서</small></a><a href="#family" data-p="1"><b>③</b>가족·자녀<small>가족 저장·비교</small></a><a href="#career" data-p="1"><b>④</b>진로·공부법<small>타고난 적성</small></a><a href="#consult" data-p="1"><b>⑤</b>물어보기<small>상담실</small></a><a href="#study" data-p="1"><b>⑥</b>명리 배우기<small>용어·원리</small></a></div></div>`}
  // 1. 나
  h+=`<div class="card hero me"><div class="row2"><p class="mute" style="margin:0">${isSample?'예시 사주 · 내 사주를 넣으면 바뀌어요':who+'의 사주'}</p><button type="button" class="linkb" id="shareB">공유 카드 ↗</button></div><h3 class="big">${natureOf(c)} <span class="han">${SH[c.P[2].s]}</span></h3><div class="mini4">${[3,2,1,0].map(i=>`<span class="e${c.noTime&&i===3?'x':SEL[c.P[i].s]}">${c.noTime&&i===3?'?':SH[c.P[i].s]}</span>`).join('')}${[3,2,1,0].map(i=>`<span class="e${c.noTime&&i===3?'x':BEL[c.P[i].b]}">${c.noTime&&i===3?'?':BH[c.P[i].b]}</span>`).join('')}</div>${homeSum(c,a,py,y,isSample)}${heroZw(c)}</div>`;
@@ -2544,10 +2544,10 @@ function renderMoney(){const box=$('moneyR');if(!box)return;const c=ME,a=MEA;if(
   zw=`<details class="card fold"><summary><h3>자미두수로 본 돈과 집<small class="sub" style="margin-left:0">재백궁·전택궁의 별</small></h3></summary><ul class="say"><li><b>재백궁</b><span class="v">${ZW_PALM['재백궁']} · ${ks(cb2).join(', ')||'주성 없음(맞은편 궁의 별을 빌려 봐요)'}</span></li><li><b>전택궁</b><span class="v">${ZW_PALM['전택궁']} · ${ks(hz).join(', ')||'주성 없음(맞은편 궁의 별을 빌려 봐요)'}</span></li></ul><p class="mute">별 이름 옆 괄호는 그 별에 붙은 사화예요. 별의 뜻은 자미두수 해석 화면의 낱말 풀이와 같아요.</p></details>`}catch(e){}
  let h=`<div class="card hero"><p class="mute" style="margin:0">${nm}의 돈과 생활</p><h3 class="big" style="text-align:center;margin:8px 0">${way[0]}</h3>
  <ul class="hsum"><li><b>들어오는 길</b><span>${way[1]}</span></li><li><b>새기 쉬운 곳</b><span><em>${leak[0]}</em> – ${leak[1]}</span></li><li><b>지키는 힘</b><span>${a.strong?'스스로 버티는 힘이 있는 편이라, 들어온 재물을 감당할 힘이 있다고 봐요.':'도움을 받을 때 힘이 나는 편이라, 혼자 크게 벌이기보다 계획과 조언을 곁에 두면 좋아요.'}</span></li>
- <li><b>재물 기운의 해</b><span>${jy.length?`앞으로 10년 중 <em>${jy.map(r=>r.y).join(', ')}</em>년에 재물의 기운이 들어와요.${good.length?` 그중 ${good.map(r=>r.y).join(', ')}년은 사주가 반기는 흐름이라 기회를 살려 볼 만해요.`:''}${bad.length?` ${bad.map(r=>r.y).join(', ')}년은 돈이 오가는 일은 많아도 사주가 꺼리는 흐름이라, 벌이기보다 지키는 쪽이 나아요.`:''}`:'앞으로 10년 안에 재물의 글자가 직접 들어오는 해는 없어요. 실력과 자리를 쌓는 데 집중하세요.'}</span></li></ul>
- <div class="m12 m10">${yrs.map(r=>`<span class="${r.j?'jy':''}"><b>${r.y}</b>${FC(r.pr.v[1])}<i>${r.j?'재물':'–'}</i></span>`).join('')}</div>
+ <li><b>재물 글자가 오는 해</b><span>${jy.length?`앞으로 10년 중 <em>${jy.map(r=>r.y).join(', ')}</em>년에 재물을 뜻하는 글자(재성)가 들어와요. 전통적으로 돈이 오가는 일이 늘기 쉬운 해로 풀이하지만, 실제 수입이 늘어난다는 뜻은 아니에요.${good.length?` 그중 ${good.map(r=>r.y).join(', ')}년은 사주가 반기는 흐름으로 풀이돼요.`:''}${bad.length?` ${bad.map(r=>r.y).join(', ')}년은 돈이 오가는 일은 많아도 사주가 꺼리는 흐름이라, 벌이기보다 지키는 쪽이 나아요.`:''}`:'앞으로 10년 안에 재물을 뜻하는 글자(재성)가 직접 들어오는 해는 없어요. 전통적으로는 실력과 자리를 쌓는 시기로 풀이해요.'}</span></li></ul>
+ <div class="m12 m10">${yrs.map(r=>`<span class="${r.j?'jy':''}"><b>${r.y}</b>${FC(r.pr.v[1])}<i>${r.j?'재성':'–'}</i></span>`).join('')}</div>
  <div class="lifebox"><b>생각해 볼 질문</b><p>지난 한 달, 가장 아깝게 느껴진 지출은 무엇이었나요? 그 돈은 어떤 마음에서 나갔나요?</p><b>생활에서 해 볼 일</b><ol style="margin:4px 0 0;padding-left:20px">${[...new Set([MONEY_DO[leak[2]||key][0],MONEY_DO[key][0],MONEY_DO[key][1]])].slice(0,2).map(x=>`<li>${x}</li>`).join('')}</ol><span class="sug ev ev4">앱의 제안</span></div>
- <p class="mute" style="margin:8px 0 0">표시는 그해에 들어오는 기운이 사주에 맞는지를 본 참고예요. 얼마를 벌지, 무엇에 투자할지는 사주로 알 수 없어요.</p></div><p class="morehd">자세히 보기</p>
+ <p class="mute" style="margin:8px 0 0">달력의 표시는 그해 기운이 사주에 맞는지를 본 전통 명리의 풀이예요. 얼마를 벌지, 무엇에 투자할지는 사주로 알 수 없으니 실제 재무 결정의 근거로 쓰지 마세요.</p></div><p class="morehd">자세히 보기</p>
  <details class="card fold"><summary><h3>고전으로 본 재물의 짜임<small class="sub" style="margin-left:0">재성·식상·비겁이 어떻게 놓였나</small></h3></summary>${richMoney(c,a)}<p class="mute">근거: 재성·식상생재·군겁쟁재·재다신약은 『자평진전』·『적천수』의 재물 해석을 쉬운 말로 옮겼어요. 재생관은 재물이 관성을 돕는다는 고전의 생극 원리예요.</p></details>
  ${zw}
  <details class="card fold"><summary><h3>이 화면이 다루지 않는 것</h3></summary><p>주식·코인·부동산 같은 <b>투자 종목, 도박, 소송 결과</b>는 다루지 않아요. 사주에는 그런 판단의 근거가 없고, 잘못된 확신이 큰 손해로 이어질 수 있기 때문이에요. 돈에 관한 큰 결정은 공인된 전문가(재무 상담사·세무사 등)와 상의하세요.</p></details>
