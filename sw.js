@@ -1,6 +1,6 @@
 // 근거로 읽는 사주 — 오프라인용 서비스 워커
 // 앱을 고친 뒤 다시 올릴 때는 아래 VERSION 숫자를 하나 올려 주세요. 그래야 설치한 사람들의 앱도 새 버전으로 바뀌어요.
-const VERSION = 'v7';
+const VERSION = 'v9';
 const CACHE = 'saju-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
