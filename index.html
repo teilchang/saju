@@ -2707,7 +2707,9 @@ function whResult(){const c=ME,a=MEA,out=$('whOut');if(!WH.date){out.innerHTML='
  $('whLy').onclick=()=>{LY={q:cat[3],tosses:[]};location.hash='liuyao';renderLiuyao()};
  try{out.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 function route(){const v=(location.hash||'#today').slice(1);const ok=['today','folk','consult','family','chart','reading','ask','match','study','ziwei','qimen','liuyao','when','year','stu','career','learnp','mbti','money'].includes(v)?v:'today';
- document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));try{if(route._last!==ok)window.scrollTo(0,0)}catch(e){}route._last=ok;document.querySelectorAll('.subnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));if(ok==='family')try{renderFamily()}catch(e){}if(ok==='folk')try{renderFolk()}catch(e){console.error(e)}
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));try{if(route._last!==ok)window.scrollTo(0,0)}catch(e){}
+ try{if(['career','learnp','mbti'].includes(ok)&&route._last!==ok){const fromStu=['stu','career','learnp','mbti'].includes(route._last);const bk=document.querySelector('#v-'+ok+' a.back');if(bk){if(!bk.dataset.orig)bk.dataset.orig=bk.innerHTML;if(fromStu){bk.setAttribute('href','#stu');bk.innerHTML=`← <span class="stuNm">${esc((ME&&ME.p&&ME.p.alias)||'나')}</span>의 진로 리포트`}else{bk.setAttribute('href','#today');bk.innerHTML='← 홈'}}}}catch(e){}
+ route._last=ok;document.querySelectorAll('.subnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));if(ok==='family')try{renderFamily()}catch(e){}if(ok==='folk')try{renderFolk()}catch(e){console.error(e)}
  document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(['ask','liuyao','when'].includes(ok)?'consult':ok==='match'?'family':['reading','ziwei','qimen'].includes(ok)?'chart':['year','stu','career','learnp','mbti','folk','money'].includes(ok)?'today':ok))&&a.setAttribute('aria-current','page'))}
 window.addEventListener('hashchange',()=>{route();if(location.hash==='#consult')try{renderConsult()}catch(e){}});route();
 
